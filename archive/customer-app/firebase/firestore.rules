@@ -1,0 +1,202 @@
+rules_version = '2';
+
+// LocalPulse security rules.
+//
+// There is NO Firebase Authentication in this app: no accounts, not even anonymous auth.
+// Data is protected by:
+//   1. App Check enforcement on Cloud Firestore (only the genuine app can call the API).
+//   2. These rules:
+//      - Catalogue data (businesses, menus, offers) is read-only for clients.
+//      - Customer data (orders, bookings, voucher claims) is WRITE-ONLY. Clients can never
+//        list it. Orders and bookings can be fetched by exact document ID, and IDs are random
+//        v4 UUIDs (122 bits) known only to the device that created them.
+//      - Every write is schema-checked: no extra fields, sane sizes, server timestamps.
+//   3. TTL policies on `expireAt` delete personal data automatically (firestore.indexes.json).
+//
+// Merchants and admins manage data with the Firebase console or the Admin SDK, which
+// bypass these rules.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+
+    function businessPath(businessId) {
+      return /databases/$(database)/documents/businesses/$(businessId);
+    }
+
+    function slotPath(slotId) {
+      return /databases/$(database)/documents/slots/$(slotId);
+    }
+
+    function claimPath(claimId) {
+      return /databases/$(database)/documents/offerClaims/$(claimId);
+    }
+
+    function offerPath(businessId, offerId) {
+      return /databases/$(database)/documents/businesses/$(businessId)/flashOffers/$(offerId);
+    }
+
+    function isUuid(id) {
+      return id is string
+        && id.matches('^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$');
+    }
+
+    function isText(value, minLength, maxLength) {
+      return value is string && value.size() >= minLength && value.size() <= maxLength;
+    }
+
+    function isActiveBusiness(businessId) {
+      return isText(businessId, 1, 64)
+        && exists(businessPath(businessId))
+        && get(businessPath(businessId)).data.get('isActive', false) == true;
+    }
+
+    function hasModule(businessId, module) {
+      return isActiveBusiness(businessId)
+        && get(businessPath(businessId)).data.get('modules', {}).get(module, false) == true;
+    }
+
+    // Personal data must carry an expiry 1–100 days out (TTL deletes it afterwards).
+    function hasRetention(data) {
+      return data.expireAt is timestamp
+        && data.expireAt > request.time + duration.value(1, 'd')
+        && data.expireAt < request.time + duration.value(100, 'd');
+    }
+
+    // ---------- Public catalogue (read-only) ----------
+
+    match /businesses/{businessId} {
+      // List queries must filter on isActive == true.
+      allow get, list: if resource.data.isActive == true;
+      allow write: if false;
+
+      match /menuItems/{itemId} {
+        allow read: if isActiveBusiness(businessId);
+        allow write: if false;
+      }
+
+      match /flashOffers/{offerId} {
+        allow read: if true;
+        allow create, delete: if false;
+        // The only client write: claiming one voucher. The counter drops by exactly one and
+        // a brand-new claim record must be created in the same transaction.
+        allow update: if hasModule(businessId, 'offers')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['remainingCount', 'lastClaimId'])
+          && resource.data.remainingCount is int
+          && resource.data.remainingCount > 0
+          && request.resource.data.remainingCount == resource.data.remainingCount - 1
+          && request.time < resource.data.expiresAt
+          && isUuid(request.resource.data.lastClaimId)
+          && !exists(claimPath(request.resource.data.lastClaimId))
+          && existsAfter(claimPath(request.resource.data.lastClaimId));
+      }
+    }
+
+    // Collection-group query behind the Discover "Flash drops" row. Offers hold no personal data.
+    match /{path=**}/flashOffers/{offerId} {
+      allow read: if true;
+    }
+
+    // ---------- Orders (write-only personal data) ----------
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['businessId', 'items', 'total', 'currency', 'customerName',
+                                 'fulfilment', 'status', 'createdAt', 'expireAt'])
+        && data.keys().hasOnly(['businessId', 'items', 'total', 'currency', 'customerName',
+                                'fulfilment', 'tableNumber', 'note', 'status', 'createdAt', 'expireAt'])
+        && hasModule(data.businessId, 'menu')
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 30
+        && data.total is number && data.total > 0 && data.total <= 1000000
+        && isText(data.currency, 3, 3)
+        && isText(data.customerName, 1, 60)
+        && data.fulfilment in ['pickup', 'table']
+        && (data.fulfilment == 'pickup' || isText(data.get('tableNumber', ''), 1, 10))
+        && (!('tableNumber' in data) || isText(data.tableNumber, 1, 10))
+        && (!('note' in data) || isText(data.note, 1, 300))
+        && data.status == 'placed'
+        && data.createdAt == request.time
+        && hasRetention(data);
+    }
+
+    match /orders/{orderId} {
+      allow get: if isUuid(orderId);
+      allow list: if false;
+      allow create: if isUuid(orderId) && isValidOrder(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ---------- Bookings ----------
+
+    // Public slot locks: no personal data, so anyone can see which times are taken.
+    // Creating one is atomic, which is what prevents double-booking.
+    function slotDate(data) {
+      let parts = data.date.split('-');
+      return timestamp.date(int(parts[0]), int(parts[1]), int(parts[2]));
+    }
+
+    function isValidSlot(slotId, data) {
+      return data.keys().hasAll(['businessId', 'date', 'time', 'createdAt'])
+        && data.keys().hasOnly(['businessId', 'date', 'time', 'createdAt'])
+        && hasModule(data.businessId, 'bookings')
+        && isText(data.date, 10, 10) && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && isText(data.time, 4, 4) && data.time.matches('^([01][0-9]|2[0-3])[0-5][0-9]$')
+        && slotId == data.businessId + '_' + data.date + '_' + data.time
+        && slotDate(data) > request.time - duration.value(2, 'd')
+        && slotDate(data) < request.time + duration.value(62, 'd')
+        && data.createdAt == request.time;
+    }
+
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create: if isValidSlot(slotId, request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Private booking details: write-only, fetchable by exact UUID only.
+    function isValidBooking(data) {
+      return data.keys().hasAll(['businessId', 'slotId', 'date', 'time', 'serviceId', 'serviceName',
+                                 'customerName', 'customerPhone', 'status', 'createdAt', 'expireAt'])
+        && data.keys().hasOnly(['businessId', 'slotId', 'date', 'time', 'serviceId', 'serviceName',
+                                'customerName', 'customerPhone', 'status', 'createdAt', 'expireAt'])
+        && hasModule(data.businessId, 'bookings')
+        && isText(data.date, 10, 10)
+        && isText(data.time, 4, 4)
+        && data.slotId == data.businessId + '_' + data.date + '_' + data.time
+        && isText(data.serviceId, 1, 40)
+        && isText(data.serviceName, 1, 80)
+        && isText(data.customerName, 1, 60)
+        && isText(data.customerPhone, 6, 20) && data.customerPhone.matches('^[0-9+() -]{6,20}$')
+        && data.status == 'booked'
+        && data.createdAt == request.time
+        && hasRetention(data)
+        // The slot lock must be created in this same transaction.
+        && !exists(slotPath(data.slotId))
+        && existsAfter(slotPath(data.slotId));
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isUuid(bookingId);
+      allow list: if false;
+      allow create: if isUuid(bookingId) && isValidBooking(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ---------- Flash-offer voucher claims (write-only, never readable by clients) ----------
+
+    match /offerClaims/{claimId} {
+      allow read: if false;
+      allow create: if isUuid(claimId)
+        && request.resource.data.keys().hasAll(['businessId', 'offerId', 'code', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['businessId', 'offerId', 'code', 'createdAt'])
+        && isText(request.resource.data.businessId, 1, 64)
+        && isText(request.resource.data.offerId, 1, 64)
+        && isText(request.resource.data.code, 6, 6)
+        && request.resource.data.code.matches('^[A-HJKMNP-Z2-9]{6}$')
+        && request.resource.data.createdAt == request.time
+        // Must be the claim the offer counter was decremented for, in this same transaction.
+        && getAfter(offerPath(request.resource.data.businessId, request.resource.data.offerId)).data.lastClaimId == claimId;
+      allow update, delete: if false;
+    }
+  }
+}

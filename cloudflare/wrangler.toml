@@ -1,0 +1,25 @@
+# Riberta AI ideas: the Worker that holds the Gemini API key. See README → AI ideas.
+# The key is a secret, never in this file:  npx wrangler secret put GEMINI_API_KEY
+name = "riberta-ai"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Only ID tokens from this Firebase project are accepted.
+FIREBASE_PROJECT_ID = "riberta"
+# Fast models with thinking turned down: suggestions come back in 1–3 seconds.
+MODEL = "gemini-2.5-flash"
+FALLBACK_MODEL = "gemini-3.5-flash-lite"
+
+# Per signed-in user (Firebase uid) and per IP address, per minute.
+[[ratelimits]]
+name = "PER_USER"
+namespace_id = "75421"
+simple = { limit = 8, period = 60 }
+
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "75422"
+simple = { limit = 30, period = 60 }

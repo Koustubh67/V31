@@ -1,0 +1,12 @@
+.DS_Store
+xcuserdata/
+
+# Build output (xcodebuild -derivedDataPath build/DerivedData)
+build/
+DerivedData/
+
+# Node
+node_modules/
+
+# Firebase emulator logs
+*-debug.log

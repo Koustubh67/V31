@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "allowExternalHost": false,
+  "urls": {
+    "default": "https://rib-erta-web-dev.site/privacy-gdpr/"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  // LocalPulse (merchant app): Realtime Database security rules.
+  //
+  // Merchants sign in with Firebase Anonymous Authentication (no email, password or phone).
+  // All of a business's data lives under users/{uid}, and only that signed-in user can reach it:
+  //
+  //  - Every read and write under users/{uid} requires auth.uid === uid. Nothing above it is
+  //    readable, so businesses can't be listed, searched or read by anyone else.
+  //  - Each kind of record is shape-checked and size-capped, and unknown fields are rejected.
+  //  - Nothing is public: there are no Cloud Functions and no public pages.
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        // Writes go to the specific paths below. At this level only deleting the whole
+        // business is allowed.
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name', 'createdAt', 'updatedAt'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+          "category": { ".validate": "newData.isString() && newData.val().length <= 30" },
+          "tagline": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "phone": { ".validate": "newData.isString() && newData.val().length <= 30" },
+          "address": { ".validate": "newData.isString() && newData.val().length <= 500" },
+          "city": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "openingHours": { ".validate": "newData.isString() && newData.val().length <= 500" },
+          "accentColor": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+          "currency": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{3}$/)" },
+          "templateId": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+
+        "products": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChildren(['id', 'name', 'price', 'kind', 'isActive', 'sortOrder', 'createdAt'])",
+            "id": { ".validate": "newData.val() === $id" },
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+            "category": { ".validate": "newData.isString() && newData.val().length <= 60" },
+            "price": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+            "cost": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+            "kind": { ".validate": "newData.val() === 'product' || newData.val() === 'service'" },
+            "durationMinutes": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1440" },
+            "isActive": { ".validate": "newData.isBoolean()" },
+            "sortOrder": { ".validate": "newData.isNumber()" },
+            "createdAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "sales": {
+          ".indexOn": ["date", "customerId"],
+          "$id": {
+            // Sales are immutable: create or delete. Rewriting the same sale (an offline retry)
+            // is allowed as long as its date and total are unchanged.
+            ".write": "auth != null && auth.uid === $uid && (!data.exists() || !newData.exists() || (newData.child('date').val() === data.child('date').val() && newData.child('total').val() === data.child('total').val()))",
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChildren(['id', 'date', 'total', 'paymentMethod']) && !newData.child('items/200').exists()",
+            "id": { ".validate": "newData.val() === $id" },
+            "date": { ".validate": "newData.isNumber()" },
+            "items": {
+              "$index": {
+                ".validate": "$index.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['name', 'quantity', 'unitPrice'])",
+                "productId": { ".validate": "newData.isString() && newData.val().length <= 64" },
+                "name": { ".validate": "newData.isString() && newData.val().length <= 120" },
+                "quantity": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+                "unitPrice": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+                "unitCost": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+                "$other": { ".validate": false }
+              }
+            },
+            "discount": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+            "total": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+            "paymentMethod": { ".validate": "newData.val() === 'cash' || newData.val() === 'upi' || newData.val() === 'card' || newData.val() === 'other'" },
+            "customerId": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)" },
+            "campaignId": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)" },
+            "note": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "expenses": {
+          ".indexOn": ["date"],
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChildren(['id', 'date', 'amount', 'category'])",
+            "id": { ".validate": "newData.val() === $id" },
+            "date": { ".validate": "newData.isNumber()" },
+            "amount": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+            "category": { ".validate": "newData.val() === 'stock' || newData.val() === 'rent' || newData.val() === 'salaries' || newData.val() === 'utilities' || newData.val() === 'marketing' || newData.val() === 'maintenance' || newData.val() === 'other'" },
+            "note": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "customers": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid",
+            // A sale for a deleted customer can't recreate a half-empty customer record.
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChildren(['id', 'name', 'createdAt'])",
+            "id": { ".validate": "newData.val() === $id" },
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+            "phone": { ".validate": "newData.isString() && newData.val().length <= 30" },
+            "note": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+            "birthday": { ".validate": "newData.isNumber()" },
+            "createdAt": { ".validate": "newData.isNumber() && (!data.exists() || newData.val() === data.val())" },
+            // Counters can dip below zero briefly if a sale is deleted on two phones at once.
+            "visitCount": { ".validate": "newData.isNumber() && newData.val() >= -1000 && newData.val() <= 1000000" },
+            "totalSpend": { ".validate": "newData.isNumber() && newData.val() >= -1000000000 && newData.val() <= 1000000000000" },
+            "lastVisitAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "campaigns": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChildren(['id', 'format', 'style', 'palette', 'showContact', 'startDate', 'endDate', 'spend', 'createdAt', 'updatedAt'])",
+            "id": { ".validate": "newData.val() === $id" },
+            "title": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "format": { ".validate": "newData.val() === 'poster' || newData.val() === 'story' || newData.val() === 'square' || newData.val() === 'banner' || newData.val() === 'landscape'" },
+            "style": { ".validate": "newData.val() === 'boldOffer' || newData.val() === 'festive' || newData.val() === 'minimal' || newData.val() === 'spotlight' || newData.val() === 'grandOpening' || newData.val() === 'priceBoard'" },
+            "palette": { ".validate": "newData.val() === 'brand' || newData.val() === 'sunset' || newData.val() === 'ocean' || newData.val() === 'forest' || newData.val() === 'midnight' || newData.val() === 'festive' || newData.val() === 'clean'" },
+            "headline": { ".validate": "newData.isString() && newData.val().length <= 300" },
+            "subheadline": { ".validate": "newData.isString() && newData.val().length <= 300" },
+            "offerText": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "details": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+            "callToAction": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "featuredProductIds": {
+              ".validate": "!newData.child('40').exists()",
+              "$index": { ".validate": "newData.isString() && newData.val().length <= 64" }
+            },
+            "showContact": { ".validate": "newData.isBoolean()" },
+            "startDate": { ".validate": "newData.isNumber()" },
+            "endDate": { ".validate": "newData.isNumber()" },
+            "placement": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "spend": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000" },
+            "createdAt": { ".validate": "newData.isNumber()" },
+            "updatedAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        // This iPhone's session details, updated by the app when it opens.
+        "session": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['signedInAt', 'lastOpenedAt'])",
+          "signedInAt": { ".validate": "newData.isNumber()" },
+          "lastOpenedAt": { ".validate": "newData.isNumber()" },
+          "appVersion": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "osVersion": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "device": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}

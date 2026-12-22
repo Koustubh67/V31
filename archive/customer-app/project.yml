@@ -1,0 +1,93 @@
+name: LocalPulse
+options:
+  bundleIdPrefix: com.localpulse
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set your Apple Developer Team ID here (or in Xcode > Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
+
+targets:
+  LocalPulse:
+    type: application
+    platform: iOS
+    sources:
+      # Put GoogleService-Info.plist from your Firebase project in LocalPulse/Config/ and
+      # re-run `xcodegen generate`. Debug builds without it use demo data; release requires it.
+      - path: LocalPulse
+        excludes:
+          - "**/*.md"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localpulse.app
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: LocalPulse/LocalPulse.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseAppCheck
+    info:
+      path: LocalPulse/Info.plist
+      properties:
+        CFBundleDisplayName: LocalPulse
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        # Storefront links: localpulse://s/{businessId}
+        CFBundleURLTypes:
+          - CFBundleURLName: com.localpulse.app
+            CFBundleURLSchemes:
+              - localpulse
+        # No method swizzling: the app uses no push, analytics or auth.
+        FirebaseAppDelegateProxyEnabled: false
+
+  LocalPulseTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LocalPulseTests
+    dependencies:
+      - target: LocalPulse
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localpulse.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  LocalPulse:
+    build:
+      targets:
+        LocalPulse: all
+        LocalPulseTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LocalPulseTests
+    archive:
+      config: Release

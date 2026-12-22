@@ -1,0 +1,16 @@
+{
+  "name": "localpulse-firebase",
+  "private": true,
+  "type": "module",
+  "description": "Firestore security rules, indexes, seed data and rules tests for LocalPulse",
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only firestore --project demo-localpulse \"node --test tests/rules.test.mjs\"",
+    "seed:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node seed/seed.mjs --project demo-localpulse",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.0.0",
+    "firebase-admin": "^14.0.0"
+  }
+}

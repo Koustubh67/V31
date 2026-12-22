@@ -1,0 +1,154 @@
+{
+  "_comment": "SAMPLE storefronts for development. Replace with your real launch businesses before App Store submission (Guideline 2.1). Offer expiry is given in minutes from the time you run the seed script.",
+  "businesses": {
+    "roast-and-crumb": {
+      "name": "Roast & Crumb Cafe",
+      "tagline": "Small-batch coffee & fresh bakes",
+      "category": "cafe",
+      "accentColor": "#D97706",
+      "address": "12 MG Road, Bengaluru 560001",
+      "phone": "+91 80 4000 1234",
+      "openingHours": "Daily · 7:30 AM – 10:00 PM",
+      "currency": "INR",
+      "timeZone": "Asia/Kolkata",
+      "modules": { "menu": true, "bookings": false, "loyalty": true, "offers": true },
+      "loyalty": { "requiredStamps": 6, "reward": "A free coffee of your choice" },
+      "isActive": true,
+      "menuItems": {
+        "latte": {
+          "name": "Iced Hazelnut Latte", "details": "Double espresso, hazelnut, chilled milk over ice.",
+          "price": 220, "category": "Coffee", "inStock": true, "dietary": ["vegetarian"], "sortOrder": 1,
+          "modifierGroups": [
+            { "id": "size", "name": "Size", "isRequired": true, "allowsMultiple": false, "options": [
+              { "id": "regular", "name": "Regular", "priceDelta": 0 },
+              { "id": "large", "name": "Large", "priceDelta": 40 } ] },
+            { "id": "milk", "name": "Milk", "isRequired": false, "allowsMultiple": false, "options": [
+              { "id": "oat", "name": "Oat milk", "priceDelta": 50 },
+              { "id": "almond", "name": "Almond milk", "priceDelta": 50 } ] },
+            { "id": "extras", "name": "Extras", "isRequired": false, "allowsMultiple": true, "options": [
+              { "id": "shot", "name": "Extra shot", "priceDelta": 40 },
+              { "id": "vanilla", "name": "Vanilla syrup", "priceDelta": 30 } ] }
+          ]
+        },
+        "cappuccino": {
+          "name": "Cappuccino", "details": "Velvety microfoam, house espresso blend.",
+          "price": 180, "category": "Coffee", "inStock": true, "dietary": ["vegetarian"], "sortOrder": 2,
+          "modifierGroups": [
+            { "id": "size", "name": "Size", "isRequired": true, "allowsMultiple": false, "options": [
+              { "id": "regular", "name": "Regular", "priceDelta": 0 },
+              { "id": "large", "name": "Large", "priceDelta": 40 } ] }
+          ]
+        },
+        "coldbrew": {
+          "name": "Cold Brew Tonic", "details": "18-hour cold brew over tonic and orange peel.",
+          "price": 240, "category": "Coffee", "inStock": true, "dietary": ["vegan", "gluten-free", "dairy-free"], "sortOrder": 3
+        },
+        "chai": {
+          "name": "Masala Chai", "details": "Assam tea simmered with ginger, cardamom and clove.",
+          "price": 120, "category": "Tea", "inStock": true, "dietary": ["vegetarian", "gluten-free"], "sortOrder": 4
+        },
+        "croissant": {
+          "name": "Butter Croissant", "details": "Laminated for three days. Flaky, golden, honest.",
+          "price": 150, "category": "Bakes", "inStock": true, "dietary": ["vegetarian"], "sortOrder": 5
+        },
+        "almond-croissant": {
+          "name": "Almond Croissant", "details": "Twice-baked with frangipane and toasted almonds.",
+          "price": 190, "category": "Bakes", "inStock": false, "dietary": ["vegetarian"], "sortOrder": 6
+        },
+        "avo-toast": {
+          "name": "Avocado Sourdough Toast", "details": "Smashed avocado, chilli flakes, lime, seeds.",
+          "price": 320, "category": "Food", "inStock": true, "dietary": ["vegan", "dairy-free"], "sortOrder": 7
+        }
+      },
+      "flashOffers": {
+        "bogo-croissant": {
+          "title": "Buy 1 Get 1 Croissant", "details": "Show this voucher at the counter with any croissant.",
+          "expiresInMinutes": 120, "remainingCount": 12, "totalCount": 20
+        }
+      }
+    },
+    "fade-factory": {
+      "name": "Fade Factory Barbers",
+      "tagline": "Sharp cuts, zero waiting",
+      "category": "salon",
+      "accentColor": "#2563EB",
+      "address": "4 Linking Road, Bandra West, Mumbai 400050",
+      "phone": "+91 22 4000 5678",
+      "openingHours": "Tue – Sun · 10:00 AM – 8:00 PM",
+      "currency": "INR",
+      "timeZone": "Asia/Kolkata",
+      "modules": { "menu": false, "bookings": true, "loyalty": true, "offers": true },
+      "loyalty": { "requiredStamps": 5, "reward": "A free beard trim" },
+      "booking": {
+        "openTime": "10:00", "closeTime": "20:00", "slotMinutes": 30, "daysAhead": 7, "closedWeekdays": [2],
+        "services": [
+          { "id": "haircut", "name": "Classic Haircut", "durationMinutes": 30, "price": 400 },
+          { "id": "beard", "name": "Beard Trim & Shape", "durationMinutes": 20, "price": 250 },
+          { "id": "combo", "name": "Haircut + Beard", "durationMinutes": 30, "price": 600 }
+        ]
+      },
+      "isActive": true,
+      "flashOffers": {
+        "last-minute-slot": {
+          "title": "Last-minute slot · 30% off", "details": "Valid on any haircut booked for today.",
+          "expiresInMinutes": 75, "remainingCount": 2, "totalCount": 3
+        }
+      }
+    },
+    "sunrise-clinic": {
+      "name": "Sunrise Family Clinic",
+      "tagline": "General physician & child care",
+      "category": "clinic",
+      "accentColor": "#059669",
+      "address": "22 Park Street, Kolkata 700016",
+      "phone": "+91 33 4000 9012",
+      "openingHours": "Mon – Sat · 9:00 AM – 1:00 PM",
+      "currency": "INR",
+      "timeZone": "Asia/Kolkata",
+      "modules": { "menu": false, "bookings": true, "loyalty": false, "offers": false },
+      "booking": {
+        "openTime": "09:00", "closeTime": "13:00", "slotMinutes": 15, "daysAhead": 10, "closedWeekdays": [1],
+        "services": [
+          { "id": "consult", "name": "General Consultation", "durationMinutes": 15, "price": 500 },
+          { "id": "child", "name": "Child Wellness Check", "durationMinutes": 15, "price": 600 },
+          { "id": "followup", "name": "Follow-up Visit", "durationMinutes": 15, "price": 300 }
+        ]
+      },
+      "isActive": true
+    },
+    "golden-crust": {
+      "name": "Golden Crust Bakery",
+      "tagline": "Sourdough, cakes & everything baked today",
+      "category": "bakery",
+      "accentColor": "#DB2777",
+      "address": "7 Jubilee Hills Road No. 36, Hyderabad 500033",
+      "phone": "+91 40 4000 3456",
+      "openingHours": "Daily · 8:00 AM – 9:00 PM",
+      "currency": "INR",
+      "timeZone": "Asia/Kolkata",
+      "modules": { "menu": true, "bookings": false, "loyalty": true, "offers": true },
+      "loyalty": { "requiredStamps": 8, "reward": "A free slice of cake" },
+      "isActive": true,
+      "menuItems": {
+        "sourdough": {
+          "name": "Country Sourdough Loaf", "details": "48-hour ferment, crackly crust. 750 g.",
+          "price": 280, "category": "Breads", "inStock": true, "dietary": ["vegan", "dairy-free"], "sortOrder": 1
+        },
+        "truffle": {
+          "name": "Chocolate Truffle Pastry", "details": "Dark chocolate ganache layers.",
+          "price": 140, "category": "Pastries", "inStock": true, "dietary": ["vegetarian"], "sortOrder": 2
+        },
+        "red-velvet": {
+          "name": "Red Velvet Cupcake", "details": "Cream cheese frosting.",
+          "price": 90, "category": "Pastries", "inStock": true, "dietary": ["vegetarian"], "sortOrder": 3
+        }
+      },
+      "flashOffers": {
+        "evening-pastries": {
+          "title": "50% off unsold pastries", "details": "Today's pastries at half price until closing.",
+          "expiresInMinutes": 110, "remainingCount": 18, "totalCount": 25
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  // Riberta: Realtime Database security rules.
+  //
+  // The app is a poster and post designer for local businesses. Merchants sign in with Firebase
+  // Anonymous Authentication (no email, password or phone). All of a business's data lives under
+  // users/{uid}, and only that signed-in user can reach it:
+  //
+  //  - Every read and write under users/{uid} requires auth.uid === uid. Nothing above it is
+  //    readable, so businesses can't be listed, searched or read by anyone else.
+  //  - Each record is shape-checked and size-capped, and unknown fields are rejected.
+  //  - Only layouts are stored here. Photos and the logo stay on the iPhone; designs refer to
+  //    them by ID.
+  //  - Nothing about a business is public: there are no Cloud Functions and no public pages.
+  //    The only readable node outside users/{uid} is portal (below), which holds the company's
+  //    own website links.
+  //
+  // Dates are milliseconds since 1970. IDs are the app's UUIDs. Colours are "#RRGGBB" or
+  // "#RRGGBBAA". Positions and sizes are in units of a canvas 1000 wide.
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    // The company page shown after the splash screen when the Remote Config switch "portal" is on:
+    // { enabled, allowExternalHost, urls: { default, IN, US, GB, … } }. Anyone can read it,
+    // because the app reads it before a shop is set up (before sign-in). It holds only public
+    // website links. The app can't change it; edit it in the Firebase console (or with the CLI),
+    // which isn't bound by these rules. The app only uses https links.
+    "portal": {
+      ".read": true,
+      ".write": false
+    },
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        // Writes go to the specific paths below. At this level only deleting the whole
+        // business is allowed.
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+
+        // The business and its brand kit, which templates fill in.
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name', 'brandColor', 'country', 'language', 'createdAt', 'updatedAt'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+          "phone": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
+          "address": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200" },
+          "handle": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+          "brandColor": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+          "country": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)" },
+          "region": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{1,10}$/)" },
+          "language": { ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,3}$/)" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+
+        // Posters, posts, stories and banners: a background and up to 99 layers.
+        "designs": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChildren(['id', 'name', 'format', 'background', 'createdAt', 'updatedAt'])",
+            "id": { ".validate": "newData.val() === $id" },
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+            "format": { ".validate": "newData.val() === 'square' || newData.val() === 'portrait' || newData.val() === 'story' || newData.val() === 'poster' || newData.val() === 'banner'" },
+            "templateId": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._-]{1,80}$/)" },
+            "language": { ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,3}$/)" },
+            "createdAt": { ".validate": "newData.isNumber()" },
+            "updatedAt": { ".validate": "newData.isNumber()" },
+
+            "background": {
+              ".validate": "newData.hasChildren(['kind', 'color'])",
+              "kind": { ".validate": "newData.val() === 'solid' || newData.val() === 'gradient' || newData.val() === 'image'" },
+              "color": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/)" },
+              "color2": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/)" },
+              "angle": { ".validate": "newData.isNumber() && newData.val() >= -360 && newData.val() <= 360" },
+              "imageId": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)" },
+              "dim": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 0.8" },
+              "$other": { ".validate": false }
+            },
+
+            // Bottom to top, stored as "0", "1", … (how the database keeps a list).
+            "layers": {
+              "$index": {
+                ".validate": "$index.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['id', 'kind', 'x', 'y', 'width', 'height'])",
+                "id": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)" },
+                "kind": { ".validate": "newData.val() === 'text' || newData.val() === 'shape' || newData.val() === 'image' || newData.val() === 'sticker'" },
+                "x": { ".validate": "newData.isNumber() && newData.val() >= -5000 && newData.val() <= 10000" },
+                "y": { ".validate": "newData.isNumber() && newData.val() >= -5000 && newData.val() <= 10000" },
+                "width": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10000" },
+                "height": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10000" },
+                "rotation": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+                "opacity": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1" },
+                "locked": { ".validate": "newData.isBoolean()" },
+
+                // Text
+                "text": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+                "font": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+                "fontSize": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000" },
+                "color": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/)" },
+                "align": { ".validate": "newData.val() === 'leading' || newData.val() === 'center' || newData.val() === 'trailing'" },
+                "letterSpacing": { ".validate": "newData.isNumber() && newData.val() >= -50 && newData.val() <= 200" },
+                "lineSpacing": { ".validate": "newData.isNumber() && newData.val() >= -50 && newData.val() <= 200" },
+                "highlight": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/)" },
+                "shadow": { ".validate": "newData.isBoolean()" },
+
+                // Shapes, and the crop of a photo
+                "shape": { ".validate": "newData.val() === 'rectangle' || newData.val() === 'ellipse' || newData.val() === 'triangle' || newData.val() === 'diamond' || newData.val() === 'star' || newData.val() === 'burst' || newData.val() === 'ribbon' || newData.val() === 'heart' || newData.val() === 'arch' || newData.val() === 'line'" },
+                "fill": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/)" },
+                "stroke": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/)" },
+                "strokeWidth": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200" },
+                "cornerRadius": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000" },
+
+                // A photo kept on the iPhone, by ID
+                "imageId": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)" },
+
+                // Sticker
+                "emoji": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16" },
+
+                "$other": { ".validate": false }
+              }
+            },
+
+            "$other": { ".validate": false }
+          }
+        },
+
+        // This iPhone's session details, updated by the app when it opens.
+        "session": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['signedInAt', 'lastOpenedAt'])",
+          "signedInAt": { ".validate": "newData.isNumber()" },
+          "lastOpenedAt": { ".validate": "newData.isNumber()" },
+          "appVersion": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "osVersion": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "device": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
