@@ -163,6 +163,7 @@ struct SampleIdeas: IdeasProviding {
     func ideas(for request: IdeaRequest) async throws -> [String] {
         try await Task.sleep(for: .milliseconds(700))
         let name = request.shop.name
+        if SampleData.isShowcase { return Self.showcase(request.kind, name: name) }
         switch request.kind {
         case .text:
             return ["Diwali Dhamaka Sale", "Sweet deals, sweeter smiles", "Flat 20% off on all sweets",
@@ -172,6 +173,21 @@ struct SampleIdeas: IdeasProviding {
                 "✨ This Diwali, make every moment sweeter! Flat 20% off on all sweets at \(name). Visit us today or call to order. 🪔 #Diwali #Sweets #FestiveOffer",
                 "Fresh mithai, made with pure ghee every morning. 🍬 Gift boxes ready for Diwali. Order now! #DiwaliGifts #ShopLocal",
                 "Our festive sale is on! 🎉 Come in this weekend and pick your favourites. #Sale #Diwali",
+            ]
+        }
+    }
+
+    /// Ideas for the showcase bakery (`-RBShowcase YES`), in English.
+    private static func showcase(_ kind: IdeaKind, name: String) -> [String] {
+        switch kind {
+        case .text:
+            return ["New Year, fresh bakes", "20% off all cakes this week", "Baked fresh every morning",
+                    "Treat yourself today", "Celebrate with \(name)", "Order your party cake now"]
+        case .caption:
+            return [
+                "🎉 Start the new year sweet! 20% off all cakes at \(name) this week. Visit us or call to order. #NewYear #Bakery #ShopLocal",
+                "Fresh bread and pastries, baked every morning. 🥐 Come early for the best pick! #FreshBakes #Bakery",
+                "Our New Year sale is on! 🎊 Pick up your favourites this weekend. #Sale #NewYear",
             ]
         }
     }

@@ -80,11 +80,15 @@ Riberta/          iOS app
                              Settings (Brand), Onboarding, Ideas (Ask AI sheet), Portal (company page), Shared
   Services/                  RealtimeMerchantStore, DatabaseCoding, IdeasService (Ask AI), PortalService
                              (company page switch and links), Debug sample data
-  Config/                    GoogleService-Info.plist (production project `riberta`, committed)
 RibertaTests/     unit tests, rules checks, emulator integration test, template contact sheets
-RibertaUITests/   end-to-end test, a screenshot tour, and an opt-in live Ask AI test
+RibertaUITests/   end-to-end test, a screenshot tour, App Store captures, and an opt-in live Ask AI test
+Config/                      GoogleService-Info.plist for Debug and for Release (project `riberta`, committed)
 firebase/                    Realtime Database rules and their tests
 cloudflare/                  Ask AI server: a Cloudflare Worker (src/), its tests and wrangler.toml
+asc/                         App Store listing for the asc tool (screenshots and config.json are generated, not committed)
+docs/                        release kit sources: listing, video steps, screenshot captions and raw captures
+scripts/                     make-store-screenshots.swift (frames the raw captures)
+release-kit.json             what goes into Riberta-Release-Kit/ (see "Release kit")
 project.yml                  XcodeGen spec (the .xcodeproj is generated)
 ```
 
@@ -96,9 +100,14 @@ xcodegen generate            # again after adding or removing files
 open Riberta.xcodeproj
 ```
 
+- **Two bundle IDs.** Debug builds are `com.phungthithuha.dev.riberta` (the *Riberta Dev* app in Firebase); Release builds are `com.phungthithuha.riberta`, the App Store app. Each has its own `Config/<configuration>/GoogleService-Info.plist` (see [Config/README.md](Config/README.md)). Signing is manual.
 - **Debug builds** offer *Explore with a sample shop* on the welcome screen. It opens an in-memory sweet shop in Pune with a few designs and touches no backend.
 - **Debug launch arguments** (Scheme → Run → Arguments):
   - `-RBDemoSeed YES` opens the sample shop.
+  - `-RBShowcase YES` makes the sample shop a bakery in San Francisco, in English, and hides the "sample" banner. The App Store screenshots and the promo video use it.
+  - `-RBOffline YES` runs without Firebase, as if there were no `GoogleService-Info.plist`: a shop set up with Start stays in memory.
+  - `-RBAppearance dark|light|system` sets Brand → Appearance.
+  - `-RBTab designs|brand` opens on that tab.
   - `-RBLanguage hi` sets the sample shop's template language; `-RBCountry US` moves it out of India.
   - `-RBShowWelcome YES` shows setup even when signed in.
   - `-RBShowIntro YES` shows the three intro screens again; `-RBIntroSeen YES` skips them.
@@ -119,9 +128,9 @@ open Riberta.xcodeproj
    cd firebase && npm install
    npm run deploy             # firebase deploy --only database
    ```
-3. **The iOS app** is registered in the project with bundle ID **`com.phungthithuha.riberta`**, the one `project.yml` builds. Its `GoogleService-Info.plist` is in `Riberta/Config/`. If you download it again, put it there and run `xcodegen generate`.
+3. **The iOS apps.** Two are registered in the project: **`com.phungthithuha.riberta`** (the App Store app, built by Release) and **`com.phungthithuha.dev.riberta`** (*Riberta Dev*, built by Debug). Their plists are `Config/Release/` and `Config/Debug/GoogleService-Info.plist`; see [Config/README.md](Config/README.md).
 4. **App Check (optional, off for now).** To turn it on:
-   1. Check that `Riberta/Config/GoogleService-Info.plist` is the one for `com.phungthithuha.riberta` (step 3). App Attest needs the real bundle ID.
+   1. Check that `Config/Release/GoogleService-Info.plist` is the one for `com.phungthithuha.riberta` (step 3). App Attest needs the real bundle ID. Register the dev app (`com.phungthithuha.dev.riberta`) too, or Debug builds on a device fail App Check.
    2. In the Firebase console, open **App Check → Get started**. This enables the App Check API, which is currently disabled. Then register the iOS app with **App Attest** (it needs your Apple Team ID).
    3. In `project.yml`, add the `FirebaseAppCheck` dependency back and set `SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) RB_APP_CHECK"` for the app target. Then run `xcodegen generate`.
    4. Run a Debug build once. Add the debug token it prints to the Xcode console under *App Check → Apps → Manage debug tokens*. Keep that token private: anyone with it passes App Check.
@@ -164,14 +173,14 @@ Crashes from App Store and TestFlight builds show in Firebase console → **Cras
 - **Symbols.** The *Upload symbols to Crashlytics* build phase (in `project.yml`) sends the dSYM from every Release build, including each Archive, so stack traces have names and line numbers. It runs in the background, so an offline build still succeeds. If a crash shows "missing dSYM", upload it by hand: Xcode → Organizer → the archive → Show in Finder → `dSYMs/`, then
   ```sh
   "<DerivedData>/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols" \
-    -gsp Riberta/Config/GoogleService-Info.plist -p ios path/to/Riberta.app.dSYM
+    -gsp Config/Release/GoogleService-Info.plist -p ios path/to/Riberta.app.dSYM
   ```
 - **Check the setup** in the Simulator (a debugger catches crashes first, so launch without it):
   ```sh
-  xcrun simctl launch booted com.phungthithuha.riberta -RBCrashReports YES -RBTestCrash YES   # crashes after 3 s
-  xcrun simctl launch booted com.phungthithuha.riberta -RBCrashReports YES                    # sends the report
+  xcrun simctl launch booted com.phungthithuha.dev.riberta -RBCrashReports YES -RBTestCrash YES   # crashes after 3 s
+  xcrun simctl launch booted com.phungthithuha.dev.riberta -RBCrashReports YES                    # sends the report
   ```
-  It shows within a few minutes, tagged `build = debug`. Close it in the console afterwards.
+  It shows within a few minutes under the *Riberta Dev* app, tagged `build = debug`. Close it in the console afterwards.
 - **Privacy.** Declared in `PrivacyInfo.xcprivacy` as Crash Data, not linked to the user. In App Store Connect → App Privacy, add **Crash Data** (not linked, not tracking, App Functionality).
 
 ## Ask AI server (Cloudflare Worker)
@@ -221,6 +230,44 @@ TEST_RUNNER_RB_SHOTS_DIR=/tmp/rb-shots xcodebuild … test
 
 # Database rules on their own
 cd firebase && npm test
+```
+
+## Release kit
+
+`Riberta-Release-Kit/` is what we hand over, built from this repo by [release-kit-tools](release-kit-tools/README.md) (follow its guide; never edit the kit by hand, it's rebuilt each time):
+
+| Part | For | What it is |
+|---|---|---|
+| `Debug/` | the video and screenshot person, testers | The dev build (`com.phungthithuha.dev.riberta`, the dev Firebase app) with the **Riberta Showcase** and **Riberta Fresh start** schemes. Simulator only, never uploaded. |
+| `Production/` | the publisher | The App Store build (`com.phungthithuha.riberta`, the production plist), Release only, no test targets. They archive and upload it. Never build it locally. |
+| `asc/` | the publisher | The listing for the asc tool: name, subtitle, description, 39 keyword sets, review notes and 39 × 6 screenshots. |
+| `Metadata.md`, `Video-Steps.md` | both | From `docs/release-kit/`. |
+
+Sources: `release-kit.json`, `docs/release-kit/` (listing and video steps), `docs/app-store/captions.json` (captions in 39 locales), `docs/app-store/raw/` (the raw captures) and `asc/`.
+
+**Screenshots** are the showcase bakery in dark mode. To make them again:
+
+```sh
+# 1. An iPhone 16 Pro (or iPhone 17) simulator, dark, 12-hour clock, clean status bar
+SIM="iPhone 16 Pro"
+xcrun simctl boot "$SIM"; xcrun simctl ui "$SIM" appearance dark
+xcrun simctl spawn "$SIM" defaults write -g AppleICUForce24HourTime -bool false   # then reboot the simulator
+xcrun simctl status_bar "$SIM" override --time 9:41 --dataNetwork wifi --wifiBars 3 --cellularBars 4 --batteryState charged --batteryLevel 100
+
+# 2. Raw captures (1206 × 2622): home, templates, festival, editor, ask-ai, share
+TEST_RUNNER_SCREENSHOT_DIR="$PWD/docs/app-store/raw" xcodebuild test -project Riberta.xcodeproj -scheme Riberta \
+  -configuration Debug -destination "platform=iOS Simulator,name=$SIM" -only-testing:RibertaUITests/StoreShotsUITests
+
+# 3. Frame them with the translated captions (plum-to-indigo background, white captions)
+swift scripts/make-store-screenshots.swift docs/app-store/raw docs/app-store/captions.json asc/screenshots 1206x2622
+```
+
+**Build the kit** (needs `xcodegen` and `oxipng`), then check it:
+
+```sh
+python3 release-kit-tools/release_kit.py .        # prints OK and "forbidden-word scan clean" for both sides
+bash ~/.asctool/scripts/validate.sh                # the listing: no [FAIL]
+asc screenshots validate --path asc/screenshots/en-US --device-type IPHONE_61
 ```
 
 ## Every year: festival dates

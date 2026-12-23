@@ -142,10 +142,12 @@ private struct SetupView: View {
                 Task { await create() }
             }
             #if DEBUG
-            Button("Explore with a sample shop") { model.loadSampleBusiness() }
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Theme.muted)
-                .disabled(isCreating)
+            if !SampleData.isShowcase {   // kept out of the promo video
+                Button("Explore with a sample shop") { model.loadSampleBusiness() }
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Theme.muted)
+                    .disabled(isCreating)
+            }
             #endif
         }
         .padding(.horizontal, 24)

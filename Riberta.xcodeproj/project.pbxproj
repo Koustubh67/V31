@@ -23,6 +23,7 @@
 		2F38D21C3BF69283B432F079 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 117565BFBA3CDAA31C172ECB /* Assets.xcassets */; };
 		41C236D7B36A1BA01E76D569 /* IdeasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24D845E46EB63028F29D8413 /* IdeasTests.swift */; };
 		43D93D787EB196E6179EFC87 /* RealtimeStoreIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592C25740DB2DEF040AEDCB1 /* RealtimeStoreIntegrationTests.swift */; };
+		4588D5EB18420118BAD6E2BF /* StoreShotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749EC218111F74D086D029BF /* StoreShotsUITests.swift */; };
 		487901709781AD8F5416EA1B /* EditorModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30AF1D108316D45BC343EB80 /* EditorModelTests.swift */; };
 		503B3C81DB67F5BE72302D06 /* DatabaseCoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048D1130973E03AF27AD0183 /* DatabaseCoding.swift */; };
 		50EF56F2013905CF79A6792B /* Shapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC054523D084D634295EEC25 /* Shapes.swift */; };
@@ -65,7 +66,6 @@
 		B327EDA1A9444646CE1B9676 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 331F568B9D5593D9047F9EB9 /* PrivacyInfo.xcprivacy */; };
 		C5DD8900B2C774CEE00F4BF6 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 60DEB52EC9BFDEE3166759BE /* FirebaseCrashlytics */; };
 		C699F5BED0B68C4F13EAFB7E /* TemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60CBEA5190E9DA2DE16D8DF /* TemplateTests.swift */; };
-		CBD8343857DA245B6942379C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 6BF91628BB5B9E646ED58BD1 /* GoogleService-Info.plist */; };
 		CCFDE26875A50F3E3C8F32FF /* RulesChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35663D1C884ECF88B75E1C9 /* RulesChecker.swift */; };
 		D091498C40BC2587E1D326B7 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06458A9B3948A1143186E9FD /* EditorView.swift */; };
 		D243D171BEFDA81059A09C31 /* LiveIdeasUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BEB3D76BF87015891CB8F1B /* LiveIdeasUITests.swift */; };
@@ -128,7 +128,7 @@
 		64CB964141AFAB1BCDE09968 /* DesignModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignModelTests.swift; sourceTree = "<group>"; };
 		657F0692CD86EF06A1DFB00A /* FontCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontCatalog.swift; sourceTree = "<group>"; };
 		679D9736B0F35C459C643AFC /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		6BF91628BB5B9E646ED58BD1 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		749EC218111F74D086D029BF /* StoreShotsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreShotsUITests.swift; sourceTree = "<group>"; };
 		76AFE114D1F805E15C7C06C7 /* PortalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalView.swift; sourceTree = "<group>"; };
 		797D789FF71A52FD6048308C /* TemplateContactSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateContactSheets.swift; sourceTree = "<group>"; };
 		8093023FBD3617BD2065DC4C /* PortalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalTests.swift; sourceTree = "<group>"; };
@@ -309,7 +309,6 @@
 				0582DDF2DF98E7A864FB6650 /* Info.plist */,
 				072DDF265298F467F0438FF1 /* Riberta.entitlements */,
 				A2C8B2540C5851EC933E4A8A /* App */,
-				E36EB3EA371D9620A92FE3CF /* Config */,
 				3DDA0AADEE9348111C7EAC01 /* Core */,
 				E3F997F9B238A79B8D1952DB /* Design */,
 				A4C4E459B9175436A9E3907D /* Features */,
@@ -395,6 +394,7 @@
 				2BEB3D76BF87015891CB8F1B /* LiveIdeasUITests.swift */,
 				5A808D5587AE057FDE5A2A73 /* PortalUITests.swift */,
 				D3658955209C8F1B7EDA41D4 /* ScreenshotTour.swift */,
+				749EC218111F74D086D029BF /* StoreShotsUITests.swift */,
 			);
 			path = RibertaUITests;
 			sourceTree = "<group>";
@@ -405,14 +405,6 @@
 				19DACCF708AD0A4443967268 /* IdeasSheet.swift */,
 			);
 			path = Ideas;
-			sourceTree = "<group>";
-		};
-		E36EB3EA371D9620A92FE3CF /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				6BF91628BB5B9E646ED58BD1 /* GoogleService-Info.plist */,
-			);
-			path = Config;
 			sourceTree = "<group>";
 		};
 		E3F997F9B238A79B8D1952DB /* Design */ = {
@@ -483,6 +475,7 @@
 				96404642A8828318892EAE97 /* Sources */,
 				BD9D9E73618880D86CFDF41A /* Resources */,
 				D777E0084F339329D5EFB6BF /* Frameworks */,
+				6761F9AFA5432521E40A0CEE /* Copy Firebase config for this configuration */,
 				28872084F5E0CF6BAF64D300 /* Upload symbols to Crashlytics */,
 			);
 			buildRules = (
@@ -512,13 +505,16 @@
 				TargetAttributes = {
 					04F089E279F5D51BC3DB969E = {
 						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
 					};
 					3137B93D3EAFA7D9CEF3F8B8 = {
 						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
 						TestTargetID = CBA42FE9D2EAC20C90E87734;
 					};
 					CBA42FE9D2EAC20C90E87734 = {
 						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
 					};
 				};
 			};
@@ -552,7 +548,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				2F38D21C3BF69283B432F079 /* Assets.xcassets in Resources */,
-				CBD8343857DA245B6942379C /* GoogleService-Info.plist in Resources */,
 				09A3CC6067DF2D18F9F983A3 /* Phrasebook.json in Resources */,
 				B327EDA1A9444646CE1B9676 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -585,6 +580,25 @@
 			shellPath = /bin/sh;
 			shellScript = "if [ \"${CONFIGURATION}\" != \"Release\" ]; then\n  echo \"Crashlytics: symbols are uploaded from Release builds only.\"\n  exit 0\nfi\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
 		};
+		6761F9AFA5432521E40A0CEE /* Copy Firebase config for this configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Firebase config for this configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "src=\"$SRCROOT/Config/$CONFIGURATION/GoogleService-Info.plist\"\n[ -f \"$src\" ] || { echo \"error: $src is missing\"; exit 1; }\ncp \"$src\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -598,6 +612,7 @@
 				D243D171BEFDA81059A09C31 /* LiveIdeasUITests.swift in Sources */,
 				920C368E4C602963954E8672 /* PortalUITests.swift in Sources */,
 				9D0280BD83756CBFD620ABE4 /* ScreenshotTour.swift in Sources */,
+				4588D5EB18420118BAD6E2BF /* StoreShotsUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -690,6 +705,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.phungthithuha.dev.riberta;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -719,6 +735,8 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -762,7 +780,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.phungthithuha.riberta.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).uitests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = Riberta;
@@ -779,7 +797,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.phungthithuha.riberta.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Riberta.app/Riberta";
@@ -799,7 +817,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.phungthithuha.riberta;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = Riberta;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -816,7 +834,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.phungthithuha.riberta.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).uitests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = Riberta;
@@ -827,6 +845,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.phungthithuha.riberta;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -856,6 +875,8 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -892,7 +913,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.phungthithuha.riberta.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Riberta.app/Riberta";
@@ -912,7 +933,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.phungthithuha.riberta;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = Riberta;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;

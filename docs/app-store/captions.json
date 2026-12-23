@@ -1,0 +1,324 @@
+{
+ "shots": [
+  "home",
+  "templates",
+  "festival",
+  "editor",
+  "ask-ai",
+  "share"
+ ],
+ "locales": {
+  "ar-SA": [
+   "ملصقات ومنشورات\nلمتجرك ونشاطك",
+   "قوالب جاهزة\nبخمسة مقاسات",
+   "تصميم لكل عيد\nولكل مناسبة",
+   "غيّر أي شيء\nبلمسة واحدة",
+   "دع الذكاء الاصطناعي\nيكتب عناوينك",
+   "شاركه، احفظه\nأو اطبعه"
+  ],
+  "ca": [
+   "Cartells i posts\nper a la teva botiga",
+   "Plantilles llestes\nen cinc mides",
+   "Un disseny per a\ncada festa i diada",
+   "Canvia-ho tot\namb un toc",
+   "Demana a la IA\nels teus titulars",
+   "Comparteix, desa\no imprimeix"
+  ],
+  "cs": [
+   "Plakáty a příspěvky\npro váš obchod",
+   "Hotové šablony\nv pěti formátech",
+   "Design pro každý\nsvátek a oslavu",
+   "Změňte cokoli\njedním klepnutím",
+   "Nechte AI napsat\nvaše nadpisy",
+   "Sdílejte, uložte\nnebo vytiskněte"
+  ],
+  "da": [
+   "Plakater og opslag\ntil din butik",
+   "Færdige skabeloner\ni fem størrelser",
+   "Et design til hver\nfest og højtid",
+   "Ændr hvad som helst\nmed ét tryk",
+   "Lad AI skrive\ndine overskrifter",
+   "Del det, gem det\neller print det"
+  ],
+  "de-DE": [
+   "Plakate und Posts\nfür dein Geschäft",
+   "Fertige Vorlagen\nin fünf Formaten",
+   "Für jedes Fest\nund jeden Feiertag",
+   "Alles anpassen\nmit einem Fingertipp",
+   "Lass die KI deine\nSchlagzeilen texten",
+   "Teilen, speichern\noder drucken"
+  ],
+  "el": [
+   "Αφίσες & αναρτήσεις\nγια το μαγαζί σου",
+   "Έτοιμα πρότυπα\nσε πέντε μεγέθη",
+   "Ένα σχέδιο για κάθε\nγιορτή και αργία",
+   "Άλλαξε ό,τι θέλεις\nμε ένα άγγιγμα",
+   "Ζήτα από το AI\nτους τίτλους σου",
+   "Μοίρασέ το, σώσ’ το\nή τύπωσέ το"
+  ],
+  "en-AU": [
+   "Posters and posts\nfor your shop",
+   "Ready-made templates\nin five sizes",
+   "A design for every\nfestival and holiday",
+   "Change anything\nwith a tap",
+   "Ask AI to write\nyour headlines",
+   "Share it, save it\nor print it"
+  ],
+  "en-CA": [
+   "Posters and posts\nfor your shop",
+   "Ready-made templates\nin five sizes",
+   "A design for every\nfestival and holiday",
+   "Change anything\nwith a tap",
+   "Ask AI to write\nyour headlines",
+   "Share it, save it\nor print it"
+  ],
+  "en-GB": [
+   "Posters and posts\nfor your shop",
+   "Ready-made templates\nin five sizes",
+   "A design for every\nfestival and holiday",
+   "Change anything\nwith a tap",
+   "Ask AI to write\nyour headlines",
+   "Share it, save it\nor print it"
+  ],
+  "en-US": [
+   "Posters and posts\nfor your shop",
+   "Ready-made templates\nin five sizes",
+   "A design for every\nfestival and holiday",
+   "Change anything\nwith a tap",
+   "Ask AI to write\nyour headlines",
+   "Share it, save it\nor print it"
+  ],
+  "es-ES": [
+   "Carteles y posts\npara tu tienda",
+   "Plantillas listas\nen cinco tamaños",
+   "Un diseño para cada\nfiesta y celebración",
+   "Cámbialo todo\ncon un toque",
+   "Pide a la IA\ntus titulares",
+   "Compártelo, guárdalo\no imprímelo"
+  ],
+  "es-MX": [
+   "Carteles y posts\npara tu negocio",
+   "Plantillas listas\nen cinco tamaños",
+   "Un diseño para cada\nfiesta y día festivo",
+   "Cambia lo que sea\ncon un toque",
+   "Pídele a la IA\ntus encabezados",
+   "Compártelo, guárdalo\no imprímelo"
+  ],
+  "fi": [
+   "Liikkeesi julisteet\nja somejulkaisut",
+   "Valmiit mallipohjat\nviidessä koossa",
+   "Oma ilme jokaiseen\njuhlaan ja pyhään",
+   "Muuta mitä tahansa\nnapautuksella",
+   "Kysy tekoälyltä\notsikkoideoita",
+   "Jaa, tallenna\ntai tulosta"
+  ],
+  "fr-CA": [
+   "Affiches, publications\npour votre commerce",
+   "Des modèles prêts\nen cinq formats",
+   "Pour chaque fête\net chaque jour férié",
+   "Modifiez tout\nd’un seul toucher",
+   "Demandez à l’IA\nvos titres",
+   "Envoyez, enregistrez\nou imprimez"
+  ],
+  "fr-FR": [
+   "Affiches et posts\npour votre boutique",
+   "Modèles tout prêts\nen cinq formats",
+   "Pour chaque fête\net jour férié",
+   "Modifiez tout\nd’un simple toucher",
+   "Demandez à l’IA\nvos accroches",
+   "Envoyez, enregistrez\nou imprimez"
+  ],
+  "he": [
+   "מודעות ופוסטים\nלחנות או לעסק",
+   "תבניות מוכנות\nבחמישה גדלים",
+   "עיצוב לכל חג\nולכל אירוע",
+   "משנים הכול\nבנגיעה אחת",
+   "בינה מלאכותית\nכותבת לכם כותרות",
+   "שתפו, שמרו\nאו הדפיסו"
+  ],
+  "hi": [
+   "Posters and posts\nfor your shop",
+   "Ready-made templates\nin five sizes",
+   "A design for every\nfestival and holiday",
+   "Change anything\nwith a tap",
+   "Ask AI to write\nyour headlines",
+   "Share it, save it\nor print it"
+  ],
+  "hr": [
+   "Plakati i objave\nza vašu trgovinu",
+   "Gotovi predlošci\nu pet veličina",
+   "Dizajn za svaki\nblagdan i proslavu",
+   "Promijenite sve\njednim dodirom",
+   "Neka AI napiše\nvaše naslove",
+   "Podijelite, spremite\nili ispišite"
+  ],
+  "hu": [
+   "Plakátok és posztok\naz üzletednek",
+   "Kész sablonok\nöt méretben",
+   "Dizájn minden\nünnepre és alkalomra",
+   "Bármit módosíthatsz\negy koppintással",
+   "Kérj az AI-tól\nfőcímötleteket",
+   "Oszd meg, mentsd el\nvagy nyomtasd ki"
+  ],
+  "id": [
+   "Poster dan postingan\nuntuk tokomu",
+   "Template siap pakai\ndalam lima ukuran",
+   "Desain untuk\nsetiap hari besar",
+   "Ubah apa saja\ndengan sekali ketuk",
+   "Minta AI menulis\njudul untukmu",
+   "Bagikan, simpan,\natau cetak"
+  ],
+  "it": [
+   "Locandine e post\nper il tuo negozio",
+   "Modelli pronti\nin cinque formati",
+   "Un design per ogni\nfesta e ricorrenza",
+   "Modifica tutto\ncon un tocco",
+   "Chiedi all’IA\ni tuoi titoli",
+   "Condividilo, salvalo\no stampalo"
+  ],
+  "ja": [
+   "お店のポスターも\nSNS投稿も",
+   "すぐ使えるテンプレ\n5サイズに対応",
+   "季節の行事や祝日に\nぴったりのデザイン",
+   "なんでも自由に\nタップで編集",
+   "AIに見出しを\n書いてもらおう",
+   "シェアも保存も\n印刷もかんたん"
+  ],
+  "ko": [
+   "우리 가게를 위한\n포스터와 게시물",
+   "바로 쓰는 템플릿\n다섯 가지 크기로",
+   "모든 기념일과\n축제를 위한 디자인",
+   "탭 한 번으로\n무엇이든 수정",
+   "AI에게 헤드라인을\n부탁해 보세요",
+   "공유, 저장부터\n인쇄까지 한 번에"
+  ],
+  "ms": [
+   "Poster dan posting\nuntuk kedai anda",
+   "Templat siap guna\ndalam lima saiz",
+   "Reka bentuk untuk\nsetiap perayaan",
+   "Ubah apa sahaja\ndengan satu sentuhan",
+   "Minta AI tuliskan\ntajuk anda",
+   "Kongsi, simpan\natau cetak"
+  ],
+  "nl-NL": [
+   "Posters en posts\nvoor je winkel",
+   "Sjablonen staan klaar\nin vijf formaten",
+   "Voor elk feest\nen elke feestdag",
+   "Pas alles aan\nmet één tik",
+   "Vraag AI om je\nkoppen te schrijven",
+   "Deel het, bewaar het\nof print het"
+  ],
+  "no": [
+   "Plakater og innlegg\ntil butikken din",
+   "Ferdige maler\ni fem størrelser",
+   "Et design for hver\nfest og høytid",
+   "Endre hva som helst\nmed ett trykk",
+   "La AI skrive\noverskriftene dine",
+   "Del, lagre\neller skriv ut"
+  ],
+  "pl": [
+   "Plakaty i posty\ndla Twojego sklepu",
+   "Gotowe szablony\nw pięciu rozmiarach",
+   "Projekt na każde\nświęto i okazję",
+   "Zmień, co chcesz,\njednym dotknięciem",
+   "Niech AI napisze\nTwoje nagłówki",
+   "Udostępnij, zapisz\nlub wydrukuj"
+  ],
+  "pt-BR": [
+   "Cartazes e posts\npara sua loja",
+   "Modelos prontos\nem cinco tamanhos",
+   "Arte para cada\ndata comemorativa",
+   "Mude o que quiser\ncom um toque",
+   "Deixe a IA escrever\nseus títulos",
+   "Compartilhe, salve\nou imprima"
+  ],
+  "pt-PT": [
+   "Cartazes e posts\npara a sua loja",
+   "Modelos já prontos\nem cinco formatos",
+   "Um design para cada\nfesta e feriado",
+   "Altere o que quiser\ncom um toque",
+   "Deixe a IA escrever\nos seus títulos",
+   "Partilhe, guarde\nou imprima"
+  ],
+  "ro": [
+   "Afișe și postări\npentru magazinul tău",
+   "Șabloane gata făcute\nîn cinci formate",
+   "Design pentru orice\nsărbătoare și ocazie",
+   "Modifică orice\ncu o atingere",
+   "Lasă AI-ul să scrie\ntitlurile tale",
+   "Partajează, salvează\nsau tipărește"
+  ],
+  "ru": [
+   "Постеры и посты\nдля вашего магазина",
+   "Готовые шаблоны\nв пяти форматах",
+   "Дизайн к каждому\nпразднику и событию",
+   "Меняйте что угодно\nодним касанием",
+   "Попросите ИИ\nпридумать заголовки",
+   "Отправьте, сохраните\nили распечатайте"
+  ],
+  "sk": [
+   "Plagáty a príspevky\npre váš obchod",
+   "Hotové šablóny\nv piatich formátoch",
+   "Dizajn na každý\nsviatok a oslavu",
+   "Zmeňte čokoľvek\njedným ťuknutím",
+   "Nechajte AI napísať\nvaše nadpisy",
+   "Zdieľajte, uložte\nalebo vytlačte"
+  ],
+  "sv": [
+   "Affischer och inlägg\nför din butik",
+   "Färdiga mallar\ni fem storlekar",
+   "En design för varje\nfest och högtid",
+   "Ändra vad du vill\nmed ett tryck",
+   "Låt AI skriva\ndina rubriker",
+   "Dela, spara\neller skriv ut"
+  ],
+  "th": [
+   "โปสเตอร์และโพสต์\nสำหรับร้านของคุณ",
+   "เทมเพลตพร้อมใช้\nครบทั้ง 5 ขนาด",
+   "ดีไซน์รับทุกเทศกาล\nและวันสำคัญ",
+   "ปรับแต่งได้ทุกอย่าง\nแค่แตะเดียว",
+   "ให้ AI ช่วยเขียน\nพาดหัวให้คุณ",
+   "แชร์ได้ เซฟได้\nสั่งพิมพ์ก็ได้"
+  ],
+  "tr": [
+   "İşletmen için\nafiş ve gönderiler",
+   "Hazır şablonlar\nbeş farklı boyutta",
+   "Her bayrama ve\nözel güne tasarım",
+   "Her şeyi tek\ndokunuşla değiştir",
+   "Yapay zekâdan\nbaşlık önerisi al",
+   "Paylaş, kaydet\nya da yazdır"
+  ],
+  "uk": [
+   "Постери й дописи\nдля вашої крамниці",
+   "Готові шаблони\nу п’яти форматах",
+   "Дизайн до кожного\nсвята й події",
+   "Змінюйте що завгодно\nодним дотиком",
+   "Попросіть ШІ\nнаписати заголовки",
+   "Надішліть, збережіть\nабо роздрукуйте"
+  ],
+  "vi": [
+   "Poster và bài đăng\ncho cửa hàng của bạn",
+   "Mẫu thiết kế sẵn\nvới năm kích thước",
+   "Thiết kế cho mọi\nlễ hội và ngày lễ",
+   "Thay đổi mọi thứ\nchỉ với một chạm",
+   "Nhờ AI viết\ntiêu đề cho bạn",
+   "Chia sẻ, lưu lại\nhoặc in ra"
+  ],
+  "zh-Hans": [
+   "为你的店铺打造\n海报与社媒帖子",
+   "现成模板随手用\n五种尺寸任你选",
+   "每个节日和庆典\n都有专属设计",
+   "轻轻一点\n随心修改一切",
+   "标题文案\n交给 AI 来写",
+   "分享、保存\n还能直接打印"
+  ],
+  "zh-Hant": [
+   "為你的店家打造\n海報與社群貼文",
+   "現成範本隨手用\n五種尺寸任你選",
+   "每個節日與慶典\n都有專屬設計",
+   "輕點一下\n隨心修改一切",
+   "標題文案\n交給 AI 來寫",
+   "分享、儲存\n還能直接列印"
+  ]
+ }
+}

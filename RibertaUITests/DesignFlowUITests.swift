@@ -20,7 +20,9 @@ final class DesignFlowUITests: XCTestCase {
     /// Loads `firebase/database.rules.json` into the emulator for the app's database.
     private func loadRules(database: String) throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let plist = try XCTUnwrap(NSDictionary(contentsOf: root.appending(path: "Riberta/Config/GoogleService-Info.plist")))
+        // Config/Debug/ in the repo; Config/ in the release kit's Debug folder.
+        let plist = try XCTUnwrap(["Config/Debug", "Config"].lazy
+            .compactMap { NSDictionary(contentsOf: root.appending(path: "\($0)/GoogleService-Info.plist")) }.first)
         let url = try XCTUnwrap(URL(string: try XCTUnwrap(plist["DATABASE_URL"] as? String)))
         let namespace = try XCTUnwrap(url.host?.components(separatedBy: ".").first)
         var request = URLRequest(url: URL(string: "http://\(database)/.settings/rules.json?ns=\(namespace)")!)

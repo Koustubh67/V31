@@ -1,0 +1,66 @@
+{
+  "app": "Riberta",
+  "spec": "project.yml",
+  "kitDir": "Riberta-Release-Kit",
+  "plistDest": "Config/GoogleService-Info.plist",
+  "rewrite": {
+    "Config/$CONFIGURATION/": "Config/"
+  },
+  "docs": {
+    "Metadata.md": "docs/release-kit/metadata.md",
+    "Video-Steps.md": "docs/release-kit/video-steps.md"
+  },
+  "debug": {
+    "config": "Debug",
+    "preset": "debug",
+    "plist": "Config/Debug/GoogleService-Info.plist",
+    "team": "",
+    "ownWords": [],
+    "purpose": "Dev build for recording the app video and screenshots on the Simulator. Not for App Store upload. It has its own bundle ID and its own app in Firebase, so it never replaces the App Store app.",
+    "schemes": {
+      "Riberta Showcase": [
+        "-RBDemoSeed YES",
+        "-RBShowcase YES",
+        "-RBOffline YES",
+        "-RBIntroSeen YES",
+        "-RBAppearance dark"
+      ],
+      "Riberta Fresh start": [
+        "-RBShowIntro YES",
+        "-RBShowcase YES",
+        "-RBOffline YES",
+        "-RBAppearance dark"
+      ]
+    },
+    "extra": [
+      "firebase/database.rules.json"
+    ],
+    "steps": [
+      "Pick the **Riberta Showcase** scheme and an iPhone 17 Pro Max simulator, then press Run. It opens a sample bakery in dark mode, offline, with nothing saved.",
+      "Follow `../Video-Steps.md` for the shot list.",
+      "The **Riberta** scheme is the normal dev build: it signs in and saves to the dev app in Firebase. Run the unit tests with it (⌘U, or `xcodebuild test -only-testing:RibertaTests`)."
+    ],
+    "info": {}
+  },
+  "production": {
+    "config": "Release",
+    "preset": "release",
+    "plist": "Config/Release/GoogleService-Info.plist",
+    "team": "",
+    "dropTargets": [
+      "RibertaTests",
+      "RibertaUITests"
+    ],
+    "purpose": "Product build for archiving and uploading to App Store Connect.",
+    "steps": [
+      "In the Apple Developer account, register the App ID `com.phungthithuha.riberta` with the **App Attest** capability (the app's entitlements include it), then create an App Store distribution profile for it.",
+      "Signing is manual: under Signing & Capabilities for the **Riberta** target, set your team and pick that profile.",
+      "Choose **Any iOS Device (arm64)**, then Product → Archive → Distribute App → App Store Connect. The archive uploads its debug symbols to Firebase Crashlytics by itself.",
+      "Fill in the listing with the asc tool from `../asc/` (add the API key, the app ID and the Apple account email to `asc/config.json` first), or by hand from `../Metadata.md`. Paste the App Review notes and answer App Privacy from `../Metadata.md`."
+    ]
+  },
+  "screenshots": {
+    "from": "asc",
+    "to": "asc"
+  }
+}

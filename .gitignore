@@ -10,3 +10,9 @@ node_modules/
 
 # Firebase emulator logs
 *-debug.log
+
+# Release kit (built by release-kit-tools/release_kit.py; see README → Release kit)
+/Riberta-Release-Kit/
+/asc/screenshots/
+/asc/config.json
+/asc/AuthKey_*.p8

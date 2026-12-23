@@ -1,0 +1,77 @@
+1. HOW TO SEE THE APP'S CORE FEATURE IN 2 MINUTES
+
+No account, sign-in or demo credentials are needed. The app signs in
+anonymously by itself the first time "Start" is tapped.
+
+1. Launch. A splash screen shows for about 3 seconds while the app
+   starts.
+2. Tap "Next" on the three introduction screens, then "Get started"
+   ("Skip" is always there).
+3. Type any business name (e.g. "Test Shop") and tap "Start". New
+   shops start in the United States, in English; "Change" picks
+   another country, state and template language.
+4. On "Create", tap a size under "Start a design" (e.g. "Portrait
+   post"), then any template. It is already filled in with the
+   business name.
+5. In the editor, tap the large headline, then "Font", "Colour" or
+   "Size"; tap the headline again (or "Edit") to type. Drag, pinch
+   or rotate anything. "Elements", "Background" and "Layers" add and
+   arrange shapes, stickers, photos and backgrounds.
+6. Tap "Ask AI", then "Get ideas": suggested text appears; "Add" puts
+   one on the design.
+7. Tap "Share": "Share image", "Save to Photos", "PDF for printing" or
+   "Smaller JPG". "Write a caption with AI" suggests post captions to
+   copy.
+8. "My designs" lists the designs that were changed or shared. "Brand"
+   holds the brand kit (name, phone, address, colour, logo), location
+   and language, Appearance, and "Delete business", which erases the
+   business, every design and the anonymous account.
+
+2. FUNCTION AND TARGET AUDIENCE
+
+For owners of small shops and local businesses (bakeries, cafes,
+salons, clothing shops, restaurants) who need posters, flyers, banners
+and social media posts without a designer. They pick a template, edit
+it freely and share it or print it.
+
+3. EXTERNAL SERVICES
+
+- Firebase Anonymous Authentication (Google): a random account with no
+  personal details, so the business's data can be saved.
+- Firebase Realtime Database (Google): the business profile (name,
+  phone, address, brand colour, country, language) and the design
+  layouts. Only the account that wrote them can read them. Photos and
+  the logo stay on the device.
+- Firebase Remote Config (Google): one switch for the company page
+  shown at launch (section 4).
+- Firebase Crashlytics (Google): crash reports, not linked to the
+  user.
+- Ask AI: the request typed, the business name and place, and the
+  words on the design are sent to our server (a Cloudflare Worker),
+  which asks Google Gemini for suggestions with fixed prompts. Requests
+  need the app's sign-in token and are rate-limited. Nothing is
+  stored. Photos, the logo, the phone number and the address are never
+  sent.
+No ads, no analytics SDK, no tracking, no location access. The only
+permission is adding images to Photos, asked when "Save to Photos" is
+first tapped.
+
+4. COMPANY PAGE (REMOTE SWITCH)
+
+The app contains an optional page from the company's own website that
+can be shown after the splash. A Firebase Remote Config switch turns
+it on and off, and the database holds its link (one per country). It
+is switched off, so it does not appear in this version. When on, it
+shows the company's site full screen with Back, Forward, Home and
+Refresh buttons; links to other websites open in Safari.
+
+5. REGIONAL DIFFERENCES
+
+The business's country and state set the default template language
+and which holidays and festivals appear under "Coming up" (for
+example Christmas and Valentine's Day in the US, Eid in the Gulf,
+Diwali in India). The features are the same everywhere.
+
+6. IN-APP PURCHASE
+
+None. The app is free, with no ads.

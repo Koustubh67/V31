@@ -11,8 +11,20 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    # Set your Apple Developer Team ID here (or in Xcode > Signing & Capabilities).
+    # Signing is manual: to run on an iPhone, set your Team ID here (or in Xcode > Signing &
+    # Capabilities) and pick a provisioning profile for the app's bundle ID. The Simulator needs none.
+    CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
+    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+  # Debug and Release differ only in the bundle ID, and each has its own app in the Firebase
+  # project `riberta` (Config/<configuration>/GoogleService-Info.plist, copied in at build time).
+  configs:
+    Debug:
+      # The dev build: Simulator, tests, the promo video and App Store screenshots.
+      APP_BUNDLE_ID: com.phungthithuha.dev.riberta
+    Release:
+      # The App Store app.
+      APP_BUNDLE_ID: com.phungthithuha.riberta
 
 packages:
   Firebase:
@@ -24,14 +36,14 @@ targets:
     type: application
     platform: iOS
     sources:
-      # Put GoogleService-Info.plist from your Firebase project in Riberta/Config/
-      # and re-run `xcodegen generate`. Debug builds without it run on demo data.
+      # GoogleService-Info.plist isn't a source: the first build script copies the one for the
+      # configuration being built (Config/Debug or Config/Release, see Config/README.md).
       - path: Riberta
         excludes:
           - "**/*.md"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.phungthithuha.riberta
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         PRODUCT_NAME: Riberta
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: Riberta/Riberta.entitlements
@@ -57,6 +69,14 @@ targets:
       - package: Firebase
         product: FirebaseCrashlytics
     postBuildScripts:
+      # Firebase config for this configuration: the dev app for Debug, the App Store app for
+      # Release. Runs before the Crashlytics script, which reads it from the app.
+      - name: Copy Firebase config for this configuration
+        basedOnDependencyAnalysis: false
+        script: |
+          src="$SRCROOT/Config/$CONFIGURATION/GoogleService-Info.plist"
+          [ -f "$src" ] || { echo "error: $src is missing"; exit 1; }
+          cp "$src" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist"
       # Sends the dSYM (debug symbols) to Crashlytics so crash reports show file and line
       # numbers. Release only: that's every Archive (App Store, TestFlight). The upload runs in
       # the background, so an offline build doesn't fail.
@@ -106,7 +126,7 @@ targets:
       - target: Riberta
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.phungthithuha.riberta.tests
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
         GENERATE_INFOPLIST_FILE: YES
 
   RibertaUITests:
@@ -118,7 +138,7 @@ targets:
       - target: Riberta
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.phungthithuha.riberta.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Riberta
 

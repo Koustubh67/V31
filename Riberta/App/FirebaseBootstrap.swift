@@ -42,6 +42,12 @@ enum FirebaseBootstrap {
         guard Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil else {
             return false
         }
+        #if DEBUG
+        // `-RBOffline YES` runs as if there were no Firebase file: no sign-in, and a shop set up
+        // now stays in memory (the video and screenshot schemes use it, so nothing reaches the
+        // live project).
+        if UserDefaults.standard.bool(forKey: "RBOffline") { return false }
+        #endif
         if UserDefaults.standard.bool(forKey: wipeCacheKey) {
             wipeCacheDirectory()
             UserDefaults.standard.removeObject(forKey: wipeCacheKey)

@@ -161,13 +161,13 @@ final class AppModel {
     }
 
     #if DEBUG
-    /// Opens an in-memory sweet shop with a few designs. Debug builds only.
+    /// Opens an in-memory sample shop with a few designs (see `SampleData`). Debug builds only.
     func loadSampleBusiness() {
         open(sampleSession())
     }
 
     private func sampleSession() -> MerchantSession {
-        let sample = SampleData.sweetShop()
+        let sample = SampleData.shop()
         return MerchantSession(store: DemoMerchantStore(profile: sample.profile, designs: sample.designs),
                                profile: sample.profile, isDemo: true)
     }

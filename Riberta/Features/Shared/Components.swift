@@ -193,6 +193,16 @@ extension View {
 }
 
 struct DemoBanner: View {
+    /// Hidden in the showcase (`-RBShowcase YES`), so App Store screenshots and the promo video
+    /// show only the app. Release builds never open a sample shop.
+    static var isHidden: Bool {
+        #if DEBUG
+        SampleData.isShowcase
+        #else
+        false
+        #endif
+    }
+
     var body: some View {
         Label("Sample business. Nothing here is saved.", systemImage: "testtube.2")
             .font(.footnote.weight(.medium))

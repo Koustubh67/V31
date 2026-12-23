@@ -15,7 +15,7 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     header
-                    if session.isDemo { DemoBanner() }
+                    if session.isDemo && !DemoBanner.isHidden { DemoBanner() }
                     formats
                     if !upcoming.isEmpty { comingUp }
                     categories
