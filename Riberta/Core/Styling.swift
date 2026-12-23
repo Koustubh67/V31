@@ -186,11 +186,35 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
     }
 }
 
+/// The look of a screen that always has its own (the intro is dark; the company page matches its
+/// site), put on the whole window while that screen shows (see `WindowAppearance`).
+///
+/// Used instead of `.preferredColorScheme`, which takes the window over and, when the screen goes,
+/// can leave it on the wrong look rather than the one chosen in Brand → Appearance, e.g. dark
+/// after deleting the business (which goes back through the intro).
+struct ScreenColorSchemeKey: PreferenceKey {
+    static var defaultValue: ColorScheme? { nil }
+
+    static func reduce(value: inout ColorScheme?, nextValue: () -> ColorScheme?) {
+        value = value ?? nextValue()
+    }
+}
+
+extension View {
+    /// This screen's own look, light or dark, whatever Brand → Appearance says (nil: follow it).
+    func screenColorScheme(_ scheme: ColorScheme?) -> some View {
+        preference(key: ScreenColorSchemeKey.self, value: scheme)
+    }
+}
+
 /// Puts the chosen appearance on the whole window, so sheets, full-screen covers and alerts follow
-/// it too. (`.preferredColorScheme(nil)` doesn't always go back to the iPhone's setting.) Screens
-/// that pick their own look with `.preferredColorScheme`, like the intro, still do.
+/// it too. (`.preferredColorScheme(nil)` doesn't always go back to the iPhone's setting.) A screen
+/// with its own look (`screenColorScheme`) wins while it shows. This is the only thing that sets
+/// the window's look, and it puts it back if anything else changes it.
 struct WindowAppearance: UIViewRepresentable {
     let mode: AppearanceMode
+    /// The showing screen's own look, if it has one.
+    var screen: ColorScheme?
 
     func makeUIView(context: Context) -> Probe {
         let probe = Probe()
@@ -200,13 +224,27 @@ struct WindowAppearance: UIViewRepresentable {
     }
 
     func updateUIView(_ probe: Probe, context: Context) {
-        probe.style = mode.interfaceStyle
+        switch screen {
+        case .dark?: probe.style = .dark
+        case .light?: probe.style = .light
+        default: probe.style = mode.interfaceStyle
+        }
     }
 
     final class Probe: UIView {
         var style: UIUserInterfaceStyle = .unspecified {
             didSet { if style != oldValue { apply(animated: true) } }
         }
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            // Something else changed the window's look (nothing should): put the chosen one back.
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (probe: Probe, _: UITraitCollection) in
+                probe.apply(animated: false)
+            }
+        }
+
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
         override func didMoveToWindow() {
             super.didMoveToWindow()

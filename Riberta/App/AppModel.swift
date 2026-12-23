@@ -161,11 +161,8 @@ final class AppModel {
     }
 
     #if DEBUG
-    /// Opens an in-memory sample shop with a few designs (see `SampleData`). Debug builds only.
-    func loadSampleBusiness() {
-        open(sampleSession())
-    }
-
+    /// The in-memory sample shop (see `SampleData`). Debug builds only, and only with the
+    /// `-RBDemoSeed YES` launch argument: there's no button for it, so it can't skip setup.
     private func sampleSession() -> MerchantSession {
         let sample = SampleData.shop()
         return MerchantSession(store: DemoMerchantStore(profile: sample.profile, designs: sample.designs),
@@ -184,17 +181,26 @@ final class AppModel {
     // MARK: - Deleting
 
     /// Permanently deletes the business from the cloud, then this iPhone's photos and account.
+    ///
+    /// The shop stays on screen until `closeDeletedBusiness()`, so the delete sheet can slide
+    /// away first. The intro that follows is always dark and takes the whole window with it, so
+    /// switching straight to it turned the sheet dark on its way out in Light appearance.
     func deleteBusiness() async throws {
+        guard case .ready(let session) = phase, !session.isDemo else { return }
+        try await session.store.deleteEverything()
+        await Account.deleteAndSignOut()
+        FirebaseBootstrap.clearLocalCache()
+        LocalMediaStore.deleteAll()
+    }
+
+    /// After `deleteBusiness()`, once its sheet has gone: back to the very start, the intro
+    /// screens again, then setup.
+    func closeDeletedBusiness() {
         guard case .ready(let session) = phase else { return }
         if session.isDemo {
             leaveSampleData()
             return
         }
-        try await session.store.deleteEverything()
-        await Account.deleteAndSignOut()
-        FirebaseBootstrap.clearLocalCache()
-        LocalMediaStore.deleteAll()
-        // Back to the very start: the intro screens show again, then setup.
         UserDefaults.standard.removeObject(forKey: "RBIntroSeen")
         phase = .onboarding
     }

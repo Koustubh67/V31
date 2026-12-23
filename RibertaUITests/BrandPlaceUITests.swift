@@ -131,12 +131,66 @@ final class BrandAppearanceUITests: XCTestCase {
         XCTAssertTrue(screenIs(dark: false), "Light again after the intro")
     }
 
-    /// Waits up to 3 s for the background at the left edge, halfway down (outside the inset list
-    /// rows), to be dark or light.
-    private func screenIs(dark: Bool) -> Bool {
+    /// Deleting the business goes back to the (dark) intro while the delete sheet is still on
+    /// screen. Light must still hold afterwards, on setup and in the new shop. Needs the emulators
+    /// (see `DesignFlowUITests`); skipped otherwise.
+    func testDeletingTheBusinessKeepsLight() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let database = env["RB_DATABASE_EMULATOR"], let auth = env["RB_AUTH_EMULATOR"] else {
+            throw XCTSkip("Start the emulators and set TEST_RUNNER_RB_DATABASE_EMULATOR and TEST_RUNNER_RB_AUTH_EMULATOR.")
+        }
+        try loadRules(database: database)
+        let app = XCUIApplication()
+        app.launchEnvironment = ["RB_DATABASE_EMULATOR": database, "RB_AUTH_EMULATOR": auth]
+        // No -RBIntroSeen: deleting must be able to bring the intro back.
+        app.launchArguments = ["-RBShowWelcome", "YES", "-RBShowIntro", "YES", "-RBPortalURL", "none",
+                               "-RBAppearance", "light"]
+        app.launch()
+
+        let skip = app.buttons["intro-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 15))
+        skip.tap()
+        let nameField = app.textFields["e.g. Sharma Sweets"]
+        let name = "Light Test \(Int.random(in: 100...999))"
+        createShop(app, nameField: nameField, name: name)
+
+        app.openTab("Brand")
+        // With the iPhone dark, a reset to "follow the iPhone" would show as dark.
+        setIPhone(.dark)
+        XCTAssertTrue(screenIs(dark: false), "Light while the iPhone is dark")
+        let deleteRow = app.buttons["Delete business"]
+        for _ in 0..<6 where !deleteRow.isHittable { app.swipeUp() }
+        deleteRow.tap()
+        let confirmField = app.textFields[name]
+        XCTAssertTrue(confirmField.waitForExistence(timeout: 5))
+        confirmField.tap()
+        confirmField.typeText(name)
+        app.buttons["Delete permanently"].tap()
+
+        XCTAssertTrue(skip.waitForExistence(timeout: 20), "Deleting goes back to the intro")
+        skip.tap()
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        XCTAssertTrue(screenIs(dark: false, atY: 0.6), "Setup is light after deleting")
+
+        createShop(app, nameField: nameField, name: name)
+        app.openTab("Brand")
+        XCTAssertTrue(screenIs(dark: false), "The new shop is light too")
+    }
+
+    private func createShop(_ app: XCUIApplication, nameField: XCUIElement, name: String) {
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        nameField.tap()
+        nameField.typeText(name)
+        app.buttons["Start"].tap()
+        XCTAssertTrue(app.buttons["format-square"].waitForExistence(timeout: 20), "Home opens after setup")
+    }
+
+    /// Waits up to 3 s for the background at the left edge (outside the inset list rows), halfway
+    /// down unless told otherwise, to be dark or light.
+    private func screenIs(dark: Bool, atY y: CGFloat = 0.5) -> Bool {
         let deadline = Date().addingTimeInterval(3)
         repeat {
-            let level = brightness(of: XCUIScreen.main.screenshot().image, atX: 0.01, y: 0.5)
+            let level = brightness(of: XCUIScreen.main.screenshot().image, atX: 0.01, y: y)
             if dark ? level < 0.25 : level > 0.75 { return true }
             Thread.sleep(forTimeInterval: 0.2)
         } while Date() < deadline

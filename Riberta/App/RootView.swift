@@ -14,6 +14,8 @@ struct RootView: View {
     @AppStorage("RBIntroSeen") private var introSeen = false
     /// Light, Dark or System, chosen in Brand → Appearance.
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
+    /// The intro's or the company page's own look while it shows (see `screenColorScheme`).
+    @State private var screenScheme: ColorScheme?
 
     private var showsIntro: Bool {
         switch model.phase {
@@ -48,7 +50,8 @@ struct RootView: View {
                     .zIndex(1)
             }
         }
-        .background(WindowAppearance(mode: appearance))
+        .onPreferenceChange(ScreenColorSchemeKey.self) { screenScheme = $0 }
+        .background(WindowAppearance(mode: appearance, screen: screenScheme))
         .animation(.easeInOut(duration: 0.35), value: model.phase.key)
         .animation(.easeInOut(duration: 0.35), value: model.portal)
         .animation(.easeInOut(duration: 0.35), value: showsSplash)

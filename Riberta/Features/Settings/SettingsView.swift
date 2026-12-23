@@ -11,6 +11,8 @@ struct SettingsView: View {
     /// separate state set just before opening it, which SwiftUI could still see as the old value).
     @State private var editingPlace: PlaceChoice?
     @State private var showDelete = false
+    /// Set by the delete sheet once everything is deleted; the shop closes when the sheet has gone.
+    @State private var businessDeleted = false
     @State private var logoItem: PhotosPickerItem?
     @State private var errorMessage: String?
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
@@ -112,7 +114,13 @@ struct SettingsView: View {
             .sheet(item: $editingPlace) { start in
                 PlacePicker(start: start) { savePlace($0) }
             }
-            .sheet(isPresented: $showDelete) { DeleteBusinessSheet() }
+            // The shop closes (back to the dark intro) only once the sheet has slid away, so the
+            // sheet keeps the chosen look all the way down.
+            .sheet(isPresented: $showDelete, onDismiss: {
+                if businessDeleted { model.closeDeletedBusiness() }
+            }) {
+                DeleteBusinessSheet { businessDeleted = true }
+            }
             .onChange(of: logoItem) { _, item in
                 guard let item else { return }
                 logoItem = nil
@@ -302,6 +310,8 @@ private struct DeleteBusinessSheet: View {
     @Environment(MerchantSession.self) private var session
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    /// The business is gone; called just before the sheet dismisses itself.
+    let onDeleted: () -> Void
     @State private var typedName = ""
     @State private var isDeleting = false
     @State private var errorMessage: String?
@@ -330,7 +340,10 @@ private struct DeleteBusinessSheet: View {
             .navigationTitle("Delete business")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    // Not mid-delete: the shop only closes when this sheet goes after a delete.
+                    Button("Cancel") { dismiss() }.disabled(isDeleting)
+                }
             }
             .safeAreaInset(edge: .bottom) {
                 PrimaryButton(title: "Delete permanently", isLoading: isDeleting, isEnabled: matches, tint: Theme.danger) {
@@ -347,10 +360,14 @@ private struct DeleteBusinessSheet: View {
 
     private func delete() async {
         isDeleting = true
-        defer { isDeleting = false }
         do {
             try await model.deleteBusiness()
+            // Still "deleting" (spinner, no swiping away) while the sheet slides down; the shop
+            // closes once it has gone (see `SettingsView`).
+            onDeleted()
+            dismiss()
         } catch {
+            isDeleting = false
             errorMessage = error.userMessage
         }
     }

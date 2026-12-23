@@ -211,7 +211,7 @@ struct IntroPager: View {
                 .accessibilityIdentifier("intro-next")
             }
         }
-        .preferredColorScheme(.dark)
+        .screenColorScheme(.dark)
     }
 
     /// Swipe left or right to change page; the edges resist.

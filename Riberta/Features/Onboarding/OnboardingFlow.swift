@@ -141,14 +141,6 @@ private struct SetupView: View {
             PrimaryButton(title: "Start", symbol: "arrow.right", isLoading: isCreating, isEnabled: canStart) {
                 Task { await create() }
             }
-            #if DEBUG
-            if !SampleData.isShowcase {   // kept out of the promo video
-                Button("Explore with a sample shop") { model.loadSampleBusiness() }
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Theme.muted)
-                    .disabled(isCreating)
-            }
-            #endif
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 12)

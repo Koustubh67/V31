@@ -101,7 +101,7 @@ open Riberta.xcodeproj
 ```
 
 - **Two bundle IDs.** Debug builds are `com.phungthithuha.dev.riberta` (the *Riberta Dev* app in Firebase); Release builds are `com.phungthithuha.riberta`, the App Store app. Each has its own `Config/<configuration>/GoogleService-Info.plist` (see [Config/README.md](Config/README.md)). Signing is manual.
-- **Debug builds** offer *Explore with a sample shop* on the welcome screen. It opens an in-memory sweet shop in Pune with a few designs and touches no backend.
+- **The sample shop** is for tests, screenshots and the video only: Debug builds open it with `-RBDemoSeed YES` (an in-memory sweet shop in Pune with a few designs, no backend). There's no button for it, and App Store builds don't contain it.
 - **Debug launch arguments** (Scheme → Run → Arguments):
   - `-RBDemoSeed YES` opens the sample shop.
   - `-RBShowcase YES` makes the sample shop a bakery in San Francisco, in English, and hides the "sample" banner. The App Store screenshots and the promo video use it.

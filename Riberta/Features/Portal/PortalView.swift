@@ -40,7 +40,7 @@ struct PortalView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         // Light or dark to match the site, so the status bar stays readable over its colours.
-        .preferredColorScheme(page.colorScheme)
+        .screenColorScheme(page.colorScheme)
         .animation(.easeInOut(duration: 0.2), value: page.colorScheme)
     }
 

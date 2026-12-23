@@ -17,28 +17,6 @@ final class DesignFlowUITests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
-    /// Loads `firebase/database.rules.json` into the emulator for the app's database.
-    private func loadRules(database: String) throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        // Config/Debug/ in the repo; Config/ in the release kit's Debug folder.
-        let plist = try XCTUnwrap(["Config/Debug", "Config"].lazy
-            .compactMap { NSDictionary(contentsOf: root.appending(path: "\($0)/GoogleService-Info.plist")) }.first)
-        let url = try XCTUnwrap(URL(string: try XCTUnwrap(plist["DATABASE_URL"] as? String)))
-        let namespace = try XCTUnwrap(url.host?.components(separatedBy: ".").first)
-        var request = URLRequest(url: URL(string: "http://\(database)/.settings/rules.json?ns=\(namespace)")!)
-        request.httpMethod = "PUT"
-        request.setValue("Bearer owner", forHTTPHeaderField: "Authorization")
-        request.httpBody = try Data(contentsOf: root.appending(path: "firebase/database.rules.json"))
-        let done = expectation(description: "rules loaded")
-        var status = 0
-        URLSession.shared.dataTask(with: request) { _, response, _ in
-            status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            done.fulfill()
-        }.resume()
-        wait(for: [done], timeout: 10)
-        XCTAssertEqual(status, 200, "Couldn't load the rules into the emulator")
-    }
-
     func testMakeEditAndKeepADesign() throws {
         let env = ProcessInfo.processInfo.environment
         guard let database = env["RB_DATABASE_EMULATOR"], let auth = env["RB_AUTH_EMULATOR"] else {
@@ -156,5 +134,29 @@ final class DesignFlowUITests: XCTestCase {
         let gone = NSPredicate(format: "exists == false")
         expectation(for: gone, evaluatedWith: element(app, labelContains: "Mega sale"))
         waitForExpectations(timeout: 10)
+    }
+}
+
+extension XCTestCase {
+    /// Loads `firebase/database.rules.json` into the emulator for the app's database.
+    func loadRules(database: String) throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        // Config/Debug/ in the repo; Config/ in the release kit's Debug folder.
+        let plist = try XCTUnwrap(["Config/Debug", "Config"].lazy
+            .compactMap { NSDictionary(contentsOf: root.appending(path: "\($0)/GoogleService-Info.plist")) }.first)
+        let url = try XCTUnwrap(URL(string: try XCTUnwrap(plist["DATABASE_URL"] as? String)))
+        let namespace = try XCTUnwrap(url.host?.components(separatedBy: ".").first)
+        var request = URLRequest(url: URL(string: "http://\(database)/.settings/rules.json?ns=\(namespace)")!)
+        request.httpMethod = "PUT"
+        request.setValue("Bearer owner", forHTTPHeaderField: "Authorization")
+        request.httpBody = try Data(contentsOf: root.appending(path: "firebase/database.rules.json"))
+        let done = expectation(description: "rules loaded")
+        var status = 0
+        URLSession.shared.dataTask(with: request) { _, response, _ in
+            status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            done.fulfill()
+        }.resume()
+        wait(for: [done], timeout: 10)
+        XCTAssertEqual(status, 200, "Couldn't load the rules into the emulator")
     }
 }

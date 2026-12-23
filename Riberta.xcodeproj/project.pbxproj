@@ -73,6 +73,7 @@
 		D957C0287A50C51D4E2338D6 /* ToolPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9999B591CF9EDCA9A355EE63 /* ToolPanel.swift */; };
 		DF5D1CD19598E20FA893E9B5 /* LocalMediaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D8B994B1A095A5983A5D34 /* LocalMediaStore.swift */; };
 		E042D8E94F717939F1660D12 /* FirebaseBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 644636E5C26FE2E6A1F6F31E /* FirebaseBootstrap.swift */; };
+		E8DF88E0A9AC780C240304A6 /* WindowAppearanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968488FAAC3259517A231CB1 /* WindowAppearanceTests.swift */; };
 		ECE0EEC38A1E5F60F38F1D18 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2AC2DB8C1798B2A4C26BEF8 /* AppConfig.swift */; };
 		EE028648F903B6A0087FC7FA /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB5218BAF5EBCC1E7B3AEF7F /* Account.swift */; };
 		F2A1668D974DC52E2829C3A0 /* MyDesignsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5396BCA2FBD4B75C6C5FF67 /* MyDesignsView.swift */; };
@@ -139,6 +140,7 @@
 		8B596DAE493FAEDA1123C214 /* FestivalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalTests.swift; sourceTree = "<group>"; };
 		8D00773F7025866037AFA0A9 /* Phrasebook.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Phrasebook.json; sourceTree = "<group>"; };
 		908E801E64D401315AE02B90 /* FestivalTemplates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalTemplates.swift; sourceTree = "<group>"; };
+		968488FAAC3259517A231CB1 /* WindowAppearanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowAppearanceTests.swift; sourceTree = "<group>"; };
 		97D8B994B1A095A5983A5D34 /* LocalMediaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaStore.swift; sourceTree = "<group>"; };
 		97DF3717C7F430F48261B396 /* RibertaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RibertaApp.swift; sourceTree = "<group>"; };
 		9999B591CF9EDCA9A355EE63 /* ToolPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolPanel.swift; sourceTree = "<group>"; };
@@ -291,6 +293,7 @@
 				B35663D1C884ECF88B75E1C9 /* RulesChecker.swift */,
 				797D789FF71A52FD6048308C /* TemplateContactSheets.swift */,
 				D60CBEA5190E9DA2DE16D8DF /* TemplateTests.swift */,
+				968488FAAC3259517A231CB1 /* WindowAppearanceTests.swift */,
 			);
 			path = RibertaTests;
 			sourceTree = "<group>";
@@ -631,6 +634,7 @@
 				CCFDE26875A50F3E3C8F32FF /* RulesChecker.swift in Sources */,
 				6A699817ED3788EBAF23F082 /* TemplateContactSheets.swift in Sources */,
 				C699F5BED0B68C4F13EAFB7E /* TemplateTests.swift in Sources */,
+				E8DF88E0A9AC780C240304A6 /* WindowAppearanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

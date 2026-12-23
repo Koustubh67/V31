@@ -25,8 +25,8 @@ struct HomeView: View {
                 .padding(.bottom, 32)
             }
             .background(Theme.background)
+            // Large, like My designs and Brand.
             .navigationTitle("Create")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) { LanguageMenu() }
             }
@@ -41,14 +41,14 @@ struct HomeView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
+            // Under the large "Create" title, so a step smaller than it.
             Text(session.profile.name)
-                .font(.system(size: 32, weight: .heavy, design: .rounded))
+                .font(.system(.title2, design: .rounded, weight: .heavy))
                 .lineLimit(2)
             Text("What are we making today?")
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Theme.muted)
         }
-        .padding(.top, 8)
     }
 
     // MARK: Sizes
@@ -473,6 +473,7 @@ struct FestivalListView: View {
         }
         .themedList()
         .navigationTitle("Festivals")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(showAll ? "My region" : "Show all") { showAll.toggle() }
