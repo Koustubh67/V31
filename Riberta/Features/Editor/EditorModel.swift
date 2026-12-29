@@ -202,6 +202,15 @@ final class EditorModel {
         insert(layer)
     }
 
+    /// Adds a QR code: square, and big enough to scan.
+    func addQRCode(id: String) {
+        let size = min(canvasSize.width, canvasSize.height) * 0.36
+        var layer = DesignLayer(kind: .image, x: center.x, y: center.y, width: size, height: size)
+        layer.imageId = id
+        layer.shape = .rectangle
+        insert(layer)
+    }
+
     // MARK: - Selected layer
 
     /// Text left empty is removed. If it was only just added, adding it is undone instead, so no

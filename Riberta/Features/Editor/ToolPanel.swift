@@ -619,7 +619,7 @@ struct LayersPanel: View {
         switch layer.kind {
         case .text: "textformat"
         case .shape: "square.on.circle"
-        case .image: "photo"
+        case .image: layer.isQRCode ? "qrcode" : "photo"
         case .sticker: "face.smiling"
         }
     }

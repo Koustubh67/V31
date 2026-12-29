@@ -35,9 +35,10 @@ struct ToolButton: View {
 struct InsertToolbar: View {
     let model: EditorModel
     let pickPhoto: (EditorView.PhotoTarget) -> Void
+    let addQRCode: () -> Void
     let askAI: () -> Void
 
-    /// Narrower buttons, so all seven fit across a 6.1" iPhone (smaller ones scroll).
+    /// Narrower buttons, so most fit across the screen (the rest scroll).
     private let width: CGFloat = 50
 
     var body: some View {
@@ -48,6 +49,8 @@ struct InsertToolbar: View {
                 ToolButton(title: "Text", symbol: "textformat", minWidth: width) { model.addText() }
                     .accessibilityIdentifier("add-text")
                 ToolButton(title: "Photo", symbol: "photo.on.rectangle.angled", minWidth: width) { pickPhoto(.newLayer) }
+                ToolButton(title: "QR code", symbol: "qrcode", minWidth: width, action: addQRCode)
+                    .accessibilityIdentifier("add-qr")
                 toggle("Elements", "square.on.circle", .elements)
                 toggle("Background", "paintpalette", .background)
                 toggle("Brand", "storefront", .brand)
@@ -113,6 +116,11 @@ struct LayerToolbar: View {
             toggle("Shape", "star.square.on.square", .shape)
             toggle("Border", "square.dashed", .border)
             if layer.shape == .rectangle { toggle("Corners", "square.on.square.squareshape.controlhandles", .corner) }
+        // Always square and uncropped, so it still scans.
+        case .image where layer.isQRCode:
+            ToolButton(title: "Change", symbol: "qrcode") { pickPhoto(.layer(layer.id)) }
+                .accessibilityIdentifier("change-qr")
+            toggle("Size", "arrow.up.left.and.arrow.down.right", .size)
         case .image:
             ToolButton(title: layer.imageId == nil ? "Add photo" : "Replace", symbol: "photo.badge.plus") {
                 pickPhoto(.layer(layer.id))

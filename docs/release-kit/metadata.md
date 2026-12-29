@@ -1,6 +1,6 @@
 # Riberta: App Store metadata
 
-Paste into App Store Connect → App Information and version 1.0, or push it with the asc tool from `asc/`. The character count is in brackets.
+Paste into App Store Connect → App Information and version 1.1.0, or push it with the asc tool from `asc/`. The character count is in brackets.
 
 | Field | Value |
 |---|---|
@@ -66,20 +66,17 @@ NO SIGN-UP
 Type your shop's name and start: no account to create, no password. Your photos and logo stay on your iPhone unless you share a design. Light and dark mode. No ads.
 ```
 
-**What's New (1.0)** [631 of 4000] (`asc/release_notes.json`, en-US; every other locale falls back to it)
+**What's New (1.1.0)** [382 of 4000] (`asc/release_notes.json`, en-US; every other locale falls back to it)
 
 ```
-Welcome to Riberta, posters and posts for your shop.
+New in this update: QR codes.
 
-• Ready-made templates for sales, menus, openings and more, already filled in with your shop's name, phone and brand color
-• Four looks for each of 50 holidays and festivals, with the ones near you under Coming up
-• Five sizes: square and portrait posts, stories, A4 posters and flyers, and banners
-• Change anything: text, fonts, colors, photos, stickers, shapes and backgrounds
-• Ask AI for headlines, offer lines and post captions
-• Share the image, save it to Photos, or make a print-ready PDF
-• Template text in 14 languages, and light or dark mode
+• Add a QR code to any poster, post, story or banner: tap QR code in the editor
+• Link it to your website, menu or social page, let customers call your shop, or show a short message
+• Your shop's phone number from the brand kit is filled in for you
+• Codes stay sharp when you print, and they're made right on your iPhone
 
-No sign-up and no ads.
+Thank you for using Riberta.
 ```
 
 ## App Review notes
@@ -87,6 +84,14 @@ No sign-up and no ads.
 Same text as `asc/app_review_information_notes.txt`:
 
 ```
+NEW IN VERSION 1.1.0: QR CODES
+
+A design can now carry a QR code that opens the shop's website or menu,
+calls the shop, or shows a short message. On "Create", tap a size, then
+any template; tap "QR code" in the bottom toolbar, type a link (e.g.
+"example.com/menu") and tap "Add". Codes are made on the device with
+Core Image: no new permission or data collection.
+
 1. HOW TO SEE THE APP'S CORE FEATURE IN 2 MINUTES
 
 No account, sign-in or demo credentials are needed. The app signs in

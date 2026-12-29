@@ -9,8 +9,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "2"
     # Signing is manual: to run on an iPhone, set your Team ID here (or in Xcode > Signing &
     # Capabilities) and pick a provisioning profile for the app's bundle ID. The Simulator needs none.
     CODE_SIGN_STYLE: Manual

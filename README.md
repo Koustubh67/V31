@@ -13,6 +13,7 @@ An iPhone app (SwiftUI, iOS 17+) that lets a local business owner make shop post
   - Text: edit, font, colour, size, alignment, shadow, highlight box, letter and line spacing.
   - Add shapes, stickers, photos (cropped to a circle, arch, heart…), background colours, gradients or a photo.
   - Remove a photo's background.
+  - Add a QR code that opens a link, calls the shop or shows a text. It's made on the iPhone (`QRCode`) and stored like a photo, so it never leaves the phone except on a shared design.
   - Layers, lock, duplicate, undo and redo. Designs save automatically.
 - **Share.** Share the image (WhatsApp, Instagram…), save it to Photos, get a print PDF with sharp text, or a smaller JPG.
 - **Ask AI.** In the editor, **Ask AI** suggests text for the design (headlines, offer lines, greetings) in the shop's language; *Add* puts an idea on the design, or *Use* replaces the selected text. In Share, **Write a caption with AI** suggests captions with hashtags to copy and paste when posting. Ideas come from Google Gemini through a small Cloudflare Worker that keeps the API key (see [Ask AI server](#ask-ai-server-cloudflare-worker)).

@@ -196,6 +196,9 @@ struct DesignLayer: Identifiable, Codable, Hashable {
 
     var isLocked: Bool { locked == true }
 
+    /// An image layer holding a QR code made in the app.
+    var isQRCode: Bool { kind == .image && imageId?.hasPrefix(QRCode.idPrefix) == true }
+
     var frame: CGRect {
         CGRect(x: x - width / 2, y: y - height / 2, width: width, height: height)
     }
@@ -205,7 +208,7 @@ struct DesignLayer: Identifiable, Codable, Hashable {
         switch kind {
         case .text: return (text ?? "").replacingOccurrences(of: "\n", with: " ").trimmed.isEmpty ? "Text" : (text ?? "").replacingOccurrences(of: "\n", with: " ")
         case .shape: return shape?.title ?? "Shape"
-        case .image: return imageId == nil ? "Photo placeholder" : "Photo"
+        case .image: return isQRCode ? "QR code" : (imageId == nil ? "Photo placeholder" : "Photo")
         case .sticker: return "Sticker \(emoji ?? "")"
         }
     }

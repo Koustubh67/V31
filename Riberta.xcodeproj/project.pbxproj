@@ -25,6 +25,7 @@
 		43D93D787EB196E6179EFC87 /* RealtimeStoreIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592C25740DB2DEF040AEDCB1 /* RealtimeStoreIntegrationTests.swift */; };
 		4588D5EB18420118BAD6E2BF /* StoreShotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749EC218111F74D086D029BF /* StoreShotsUITests.swift */; };
 		487901709781AD8F5416EA1B /* EditorModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30AF1D108316D45BC343EB80 /* EditorModelTests.swift */; };
+		4A69EA8BC253EBCC31B243AD /* QRCodeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F992DC36B10CEC1EAA00E628 /* QRCodeUITests.swift */; };
 		503B3C81DB67F5BE72302D06 /* DatabaseCoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048D1130973E03AF27AD0183 /* DatabaseCoding.swift */; };
 		50EF56F2013905CF79A6792B /* Shapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC054523D084D634295EEC25 /* Shapes.swift */; };
 		543F9702B421C9FD3595BEFD /* BrandPlaceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F90F52E6313C35699788F6 /* BrandPlaceUITests.swift */; };
@@ -38,6 +39,7 @@
 		65B131253A32EF0839FED66D /* TemplateGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2602D682DF0CC532B2FDCDD3 /* TemplateGalleryView.swift */; };
 		66BBBADC304B258A83B345E5 /* LaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2132268C916FB242C8EF5AB6 /* LaunchUITests.swift */; };
 		6A699817ED3788EBAF23F082 /* TemplateContactSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 797D789FF71A52FD6048308C /* TemplateContactSheets.swift */; };
+		6F79B2EE16DDBA172AEA4F8A /* QRCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10BB751911D233B3CFEE4813 /* QRCode.swift */; };
 		767020DB727DB6BC42242791 /* DesignFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECF80723AA8DB235163BE52 /* DesignFlowUITests.swift */; };
 		794EA9F6EDC6355EB84CB183 /* MerchantStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25BACE7E174D00773075420 /* MerchantStore.swift */; };
 		7A2A1C4FD9C70195F68A545E /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = E6014E6E2A5919C20DD0AEEF /* FirebaseDatabase */; };
@@ -45,6 +47,7 @@
 		7CE8DE78D2D27CB0DCD49A57 /* IdeasService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DEE49292F1C17DB750FEF95 /* IdeasService.swift */; };
 		84D4784DA2842502F63544CF /* DatabaseShapeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85C51FAAF968BE9D356C9128 /* DatabaseShapeTests.swift */; };
 		85B3EC686FEFBEA73CF5D82A /* FontCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657F0692CD86EF06A1DFB00A /* FontCatalog.swift */; };
+		8653C1EDAAFA82CF0B1DD0C1 /* QRCodeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA32A814883DCED68B7D023D /* QRCodeSheet.swift */; };
 		89858CBD946CAC440B3AF97E /* ExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F84AEBBF83356BB4C61EA8 /* ExportTests.swift */; };
 		8A7C80BCC8193A9F694A8E33 /* PortalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5408EB53E2D4A55BA27E71BA /* PortalService.swift */; };
 		8DB5114409B204788CD77CFD /* Festivals.swift in Sources */ = {isa = PBXBuildFile; fileRef = A96BBB81151A1E335135F84C /* Festivals.swift */; };
@@ -66,6 +69,7 @@
 		B327EDA1A9444646CE1B9676 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 331F568B9D5593D9047F9EB9 /* PrivacyInfo.xcprivacy */; };
 		C5DD8900B2C774CEE00F4BF6 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 60DEB52EC9BFDEE3166759BE /* FirebaseCrashlytics */; };
 		C699F5BED0B68C4F13EAFB7E /* TemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60CBEA5190E9DA2DE16D8DF /* TemplateTests.swift */; };
+		C6BA4B1C48E911E6B68953A0 /* QRCodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F80442D0FD96974CBA30F698 /* QRCodeTests.swift */; };
 		CCFDE26875A50F3E3C8F32FF /* RulesChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35663D1C884ECF88B75E1C9 /* RulesChecker.swift */; };
 		D091498C40BC2587E1D326B7 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06458A9B3948A1143186E9FD /* EditorView.swift */; };
 		D243D171BEFDA81059A09C31 /* LiveIdeasUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BEB3D76BF87015891CB8F1B /* LiveIdeasUITests.swift */; };
@@ -103,6 +107,7 @@
 		06458A9B3948A1143186E9FD /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
 		072DDF265298F467F0438FF1 /* Riberta.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Riberta.entitlements; sourceTree = "<group>"; };
 		085B337B040E9623655FF102 /* RealtimeMerchantStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeMerchantStore.swift; sourceTree = "<group>"; };
+		10BB751911D233B3CFEE4813 /* QRCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCode.swift; sourceTree = "<group>"; };
 		117565BFBA3CDAA31C172ECB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1862189492C9F02098CDA463 /* TextEditOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditOverlay.swift; sourceTree = "<group>"; };
 		19DACCF708AD0A4443967268 /* IdeasSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdeasSheet.swift; sourceTree = "<group>"; };
@@ -155,6 +160,7 @@
 		C1670BE27C3B28DBB2FCFC83 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		C2F90F52E6313C35699788F6 /* BrandPlaceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandPlaceUITests.swift; sourceTree = "<group>"; };
 		C8994538EB5C6CD1CEA3CB42 /* Business.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Business.swift; sourceTree = "<group>"; };
+		CA32A814883DCED68B7D023D /* QRCodeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeSheet.swift; sourceTree = "<group>"; };
 		D25BACE7E174D00773075420 /* MerchantStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerchantStore.swift; sourceTree = "<group>"; };
 		D3658955209C8F1B7EDA41D4 /* ScreenshotTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTour.swift; sourceTree = "<group>"; };
 		D60CBEA5190E9DA2DE16D8DF /* TemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateTests.swift; sourceTree = "<group>"; };
@@ -167,6 +173,8 @@
 		E975B723AC0126D3570963C2 /* Phrasebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrasebook.swift; sourceTree = "<group>"; };
 		EACB5BA30F013FC9AFD33EF1 /* TemplateLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateLibrary.swift; sourceTree = "<group>"; };
 		EFB83A8B38718570D505CAC4 /* MerchantSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerchantSession.swift; sourceTree = "<group>"; };
+		F80442D0FD96974CBA30F698 /* QRCodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeTests.swift; sourceTree = "<group>"; };
+		F992DC36B10CEC1EAA00E628 /* QRCodeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeUITests.swift; sourceTree = "<group>"; };
 		FB1B08D7DF8ADE243DE46497 /* ExportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportSheet.swift; sourceTree = "<group>"; };
 		FE25CC60846633E74F364304 /* EditorToolbars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorToolbars.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -226,6 +234,7 @@
 				FE25CC60846633E74F364304 /* EditorToolbars.swift */,
 				06458A9B3948A1143186E9FD /* EditorView.swift */,
 				FB1B08D7DF8ADE243DE46497 /* ExportSheet.swift */,
+				CA32A814883DCED68B7D023D /* QRCodeSheet.swift */,
 				1862189492C9F02098CDA463 /* TextEditOverlay.swift */,
 				9999B591CF9EDCA9A355EE63 /* ToolPanel.swift */,
 			);
@@ -289,6 +298,7 @@
 				8B596DAE493FAEDA1123C214 /* FestivalTests.swift */,
 				24D845E46EB63028F29D8413 /* IdeasTests.swift */,
 				8093023FBD3617BD2065DC4C /* PortalTests.swift */,
+				F80442D0FD96974CBA30F698 /* QRCodeTests.swift */,
 				592C25740DB2DEF040AEDCB1 /* RealtimeStoreIntegrationTests.swift */,
 				B35663D1C884ECF88B75E1C9 /* RulesChecker.swift */,
 				797D789FF71A52FD6048308C /* TemplateContactSheets.swift */,
@@ -396,6 +406,7 @@
 				2132268C916FB242C8EF5AB6 /* LaunchUITests.swift */,
 				2BEB3D76BF87015891CB8F1B /* LiveIdeasUITests.swift */,
 				5A808D5587AE057FDE5A2A73 /* PortalUITests.swift */,
+				F992DC36B10CEC1EAA00E628 /* QRCodeUITests.swift */,
 				D3658955209C8F1B7EDA41D4 /* ScreenshotTour.swift */,
 				749EC218111F74D086D029BF /* StoreShotsUITests.swift */,
 			);
@@ -417,6 +428,7 @@
 				D7108D5E6E382BDEA6EAFAA2 /* DesignCanvasView.swift */,
 				BC96D57D766BCE727808114C /* DesignExporter.swift */,
 				657F0692CD86EF06A1DFB00A /* FontCatalog.swift */,
+				10BB751911D233B3CFEE4813 /* QRCode.swift */,
 				BC054523D084D634295EEC25 /* Shapes.swift */,
 			);
 			path = Design;
@@ -614,6 +626,7 @@
 				66BBBADC304B258A83B345E5 /* LaunchUITests.swift in Sources */,
 				D243D171BEFDA81059A09C31 /* LiveIdeasUITests.swift in Sources */,
 				920C368E4C602963954E8672 /* PortalUITests.swift in Sources */,
+				4A69EA8BC253EBCC31B243AD /* QRCodeUITests.swift in Sources */,
 				9D0280BD83756CBFD620ABE4 /* ScreenshotTour.swift in Sources */,
 				4588D5EB18420118BAD6E2BF /* StoreShotsUITests.swift in Sources */,
 			);
@@ -630,6 +643,7 @@
 				04BE1F8C2DCA909E56BA6C39 /* FestivalTests.swift in Sources */,
 				41C236D7B36A1BA01E76D569 /* IdeasTests.swift in Sources */,
 				A53D9D87063FB1ED01F0A266 /* PortalTests.swift in Sources */,
+				C6BA4B1C48E911E6B68953A0 /* QRCodeTests.swift in Sources */,
 				43D93D787EB196E6179EFC87 /* RealtimeStoreIntegrationTests.swift in Sources */,
 				CCFDE26875A50F3E3C8F32FF /* RulesChecker.swift in Sources */,
 				6A699817ED3788EBAF23F082 /* TemplateContactSheets.swift in Sources */,
@@ -672,6 +686,8 @@
 				5EE197597F3639D9A8924530 /* Phrasebook.swift in Sources */,
 				8A7C80BCC8193A9F694A8E33 /* PortalService.swift in Sources */,
 				59E5F00ADA0EEB5F39E68F52 /* PortalView.swift in Sources */,
+				6F79B2EE16DDBA172AEA4F8A /* QRCode.swift in Sources */,
+				8653C1EDAAFA82CF0B1DD0C1 /* QRCodeSheet.swift in Sources */,
 				95AAB77F922A4A927E5E9DC0 /* RealtimeMerchantStore.swift in Sources */,
 				654CE683C4F4D98AACCA35A8 /* Region.swift in Sources */,
 				19BB483D5AF158C85B644340 /* RibertaApp.swift in Sources */,
@@ -742,7 +758,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -762,7 +778,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -882,7 +898,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -896,7 +912,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

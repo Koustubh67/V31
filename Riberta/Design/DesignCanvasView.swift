@@ -178,10 +178,10 @@ struct LayerContentView: View {
                 }
                 .overlay {
                     VStack(spacing: 6 * scale) {
-                        Image(systemName: "photo.badge.plus")
+                        Image(systemName: layer.isQRCode ? "qrcode" : "photo.badge.plus")
                             .font(.system(size: 64 * scale, weight: .semibold))
                         if mode == .editor {
-                            Text("Add photo")
+                            Text(layer.isQRCode ? "Add QR code" : "Add photo")
                                 .font(.system(size: 30 * scale, weight: .semibold))
                                 .minimumScaleFactor(0.3)
                         }

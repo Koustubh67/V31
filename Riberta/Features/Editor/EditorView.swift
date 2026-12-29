@@ -15,6 +15,8 @@ struct EditorView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var isWorking = false
 
+    /// The QR code sheet is open: for a code on the design, or (nil layer) to add one.
+    @State private var qrCode: QRTarget?
     @State private var showExport = false
     /// Ask AI is open: for the selected text layer, or (nil layer) to add new text.
     @State private var ideas: IdeasTarget?
@@ -23,6 +25,11 @@ struct EditorView: View {
     @State private var errorMessage: String?
 
     struct IdeasTarget: Identifiable {
+        let layerId: String?
+        var id: String { layerId ?? "new" }
+    }
+
+    struct QRTarget: Identifiable {
         let layerId: String?
         var id: String { layerId ?? "new" }
     }
@@ -75,6 +82,11 @@ struct EditorView: View {
                        kinds: [.text, .caption], applyTitle: target.layerId == nil ? "Add" : "Use") { idea in
                 model.useIdea(idea, in: target.layerId)
                 session.showToast(target.layerId == nil ? "Text added" : "Text changed", symbol: "sparkles")
+            }
+        }
+        .sheet(item: $qrCode) { target in
+            QRCodeSheet(profile: session.profile, applyTitle: target.layerId == nil ? "Add" : "Change") { image in
+                placeQRCode(image, in: target.layerId)
             }
         }
         .alert("Rename design", isPresented: $showRename) {
@@ -177,8 +189,7 @@ struct EditorView: View {
                     .contentShape(Rectangle())
                     .onTapGesture { model.selectedId = nil }
                 EditorCanvas(model: model, scale: scale) { id in
-                    photoTarget = .layer(id)
-                    showPhotoPicker = true
+                    pickPhoto(.layer(id))
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
@@ -205,7 +216,10 @@ struct EditorView: View {
                     ideas = IdeasTarget(layerId: selected.id)
                 }
             } else {
-                InsertToolbar(model: model, pickPhoto: pickPhoto) {
+                InsertToolbar(model: model, pickPhoto: pickPhoto, addQRCode: {
+                    model.tool = nil
+                    qrCode = QRTarget(layerId: nil)
+                }) {
                     model.tool = nil
                     ideas = IdeasTarget(layerId: nil)
                 }
@@ -218,6 +232,12 @@ struct EditorView: View {
     // MARK: - Photos
 
     private func pickPhoto(_ target: PhotoTarget) {
+        // A QR code is changed by typing, not by picking a photo.
+        if case .layer(let id) = target, model.design.layer(id)?.isQRCode == true {
+            model.tool = nil
+            qrCode = QRTarget(layerId: id)
+            return
+        }
         photoTarget = target
         showPhotoPicker = true
     }
@@ -248,6 +268,20 @@ struct EditorView: View {
             errorMessage = error.userMessage
         }
         photoTarget = nil
+    }
+
+    /// Puts a QR code on the design: in place of the one in layer `layerId`, or as a new layer.
+    private func placeQRCode(_ image: UIImage, in layerId: String?) {
+        do {
+            let id = try LocalMediaStore.save(image, id: QRCode.newId())
+            if let layerId {
+                model.update(layerId) { $0.imageId = id }
+            } else {
+                model.addQRCode(id: id)
+            }
+        } catch {
+            errorMessage = error.userMessage
+        }
     }
 
     private func removeBackground() {

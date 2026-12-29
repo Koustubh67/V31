@@ -1,3 +1,11 @@
+NEW IN VERSION 1.1.0: QR CODES
+
+A design can now carry a QR code that opens the shop's website or menu,
+calls the shop, or shows a short message. On "Create", tap a size, then
+any template; tap "QR code" in the bottom toolbar, type a link (e.g.
+"example.com/menu") and tap "Add". Codes are made on the device with
+Core Image: no new permission or data collection.
+
 1. HOW TO SEE THE APP'S CORE FEATURE IN 2 MINUTES
 
 No account, sign-in or demo credentials are needed. The app signs in

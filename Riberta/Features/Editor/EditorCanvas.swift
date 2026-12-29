@@ -6,7 +6,7 @@ struct EditorCanvas: View {
     @Bindable var model: EditorModel
     /// Screen points per canvas unit.
     let scale: CGFloat
-    /// Opens the photo picker for an empty photo frame.
+    /// Opens the photo picker for a photo frame, or the QR code sheet for a QR code.
     let pickPhoto: (String) -> Void
 
     @State private var dragStart: CGPoint?
@@ -169,7 +169,7 @@ private struct SelectionOverlay: View {
                     .position(screenPoint(w / 2, -h / 2))
                     .allowsHitTesting(false)
             } else {
-                if layer.kind != .sticker {
+                if layer.kind != .sticker, !layer.isQRCode {
                     handle(.right, at: screenPoint(w / 2 + 3 / scale, 0), shape: .bar(vertical: true))
                     handle(.bottom, at: screenPoint(0, h / 2 + 3 / scale), shape: .bar(vertical: false))
                 }
